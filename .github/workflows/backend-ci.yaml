@@ -22,7 +22,7 @@ jobs:
         php:
           - '8.0'
     steps:
-      - uses: useblacksmith/checkout@v1
+      - uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
 
       - uses: ibexa/gh-workflows/actions/setup-composer-root-version@main
 
@@ -54,7 +54,7 @@ jobs:
           - '8.4'
 
     steps:
-      - uses: useblacksmith/checkout@v1
+      - uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
 
       - uses: ibexa/gh-workflows/actions/setup-composer-root-version@main
 
@@ -103,7 +103,7 @@ jobs:
           - '8.4'
 
     steps:
-      -   uses: useblacksmith/checkout@v1
+      -   uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
 
       -   uses: ibexa/gh-workflows/actions/setup-composer-root-version@main
 
@@ -156,7 +156,7 @@ jobs:
           - '8.4'
 
     steps:
-      -   uses: useblacksmith/checkout@v1
+      -   uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
 
       -   uses: ibexa/gh-workflows/actions/setup-composer-root-version@main
 
