@@ -28,7 +28,9 @@
 .form-check {
     .ids-input--checkbox,
     .ids-input--radio {
-        margin-top: calc((1.5em - #{ids.calculateRem(16px)}) / 2);
+        &:has(+ .form-check-label) {
+            margin-top: calc((1.5em - #{ids.calculateRem(16px)}) / 2);
+        }
     }
 }
 
