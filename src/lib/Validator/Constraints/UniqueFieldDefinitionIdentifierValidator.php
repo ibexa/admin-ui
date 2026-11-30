@@ -37,7 +37,7 @@ final class UniqueFieldDefinitionIdentifierValidator extends ConstraintValidator
             if ($value->identifier === $fieldDefData->identifier) {
                 $this->context->buildViolation($constraint->message)
                     ->atPath('identifier')
-                    ->setParameter('%identifier%', $value->identifier)
+                    ->setParameter('%identifier%', (string) $value->identifier)
                     ->addViolation();
             }
         }

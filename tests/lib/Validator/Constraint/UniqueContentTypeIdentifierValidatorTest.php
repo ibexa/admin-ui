@@ -21,7 +21,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
+use Symfony\Component\Validator\Violation\ConstraintViolationBuilder;
 
 final class UniqueContentTypeIdentifierValidatorTest extends TestCase
 {
@@ -130,7 +130,7 @@ final class UniqueContentTypeIdentifierValidatorTest extends TestCase
 
         $value = new ContentTypeData(['identifier' => $identifier, 'contentTypeDraft' => $contentTypeDraft]);
         $constraint = new UniqueContentTypeIdentifier();
-        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilderInterface::class);
+        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilder::class);
         $returnedContentType = $this->getMockBuilder(ContentType::class)
             ->setConstructorArgs([['id' => 123]])
             ->getMockForAbstractClass();

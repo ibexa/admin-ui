@@ -18,8 +18,8 @@ use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\String\Slugger\AsciiSlugger;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class ContentEditAnchorMenuBuilder extends AbstractBuilder implements TranslationContainerInterface
 {

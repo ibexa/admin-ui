@@ -10,7 +10,7 @@ namespace Ibexa\AdminUi\UniversalDiscovery;
 
 use Ibexa\AdminUi\UniversalDiscovery\Event\ConfigResolveEvent;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class ConfigResolver
 {

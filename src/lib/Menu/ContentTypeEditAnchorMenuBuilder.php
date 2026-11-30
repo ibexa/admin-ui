@@ -17,7 +17,7 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class ContentTypeEditAnchorMenuBuilder extends AbstractBuilder implements TranslationContainerInterface
 {

@@ -10,7 +10,7 @@ namespace Ibexa\AdminUi\UI\Action;
 
 use Ibexa\Contracts\AdminUi\UI\Action\EventDispatcherInterface;
 use Ibexa\Contracts\AdminUi\UI\Action\UiActionEventInterface;
-use Symfony\Component\EventDispatcher as SymfonyEventDispatcher;
+use Symfony\Contracts\EventDispatcher as SymfonyEventDispatcher;
 
 readonly class EventDispatcher implements EventDispatcherInterface
 {

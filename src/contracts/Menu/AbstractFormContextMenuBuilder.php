@@ -10,7 +10,7 @@ namespace Ibexa\Contracts\AdminUi\Menu;
 
 use JMS\TranslationBundle\Model\Message;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 abstract class AbstractFormContextMenuBuilder extends AbstractBuilder
 {
