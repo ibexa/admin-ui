@@ -8,9 +8,8 @@
     justify-content: center;
     align-items: center;
     color: $ibexa-color-dark;
-    background-color: $ibexa-color-light-100;
     border-left: calculateRem(2px) solid $ibexa-color-light;
-    padding: calculateRem(12px) calculateRem(16px);
+    padding: 0 calculateRem(16px);
 
     &__panel {
         min-width: calculateRem(200px);
