@@ -2365,12 +2365,6 @@ parameters:
 			path: src/lib/Permission/LimitationResolver.php
 
 		-
-			message: '#^Access to protected property Ibexa\\Contracts\\Core\\Repository\\Values\\User\\LookupPolicyLimitations\:\:\$limitations\.$#'
-			identifier: property.protected
-			count: 2
-			path: src/lib/Permission/LookupLimitationsTransformer.php
-
-		-
 			message: '#^Access to an undefined property object\:\:\$limitationValues\.$#'
 			identifier: property.notFound
 			count: 1
