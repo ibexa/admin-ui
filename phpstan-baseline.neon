@@ -2791,12 +2791,6 @@ parameters:
 			path: src/lib/Validator/Constraints/UniqueFieldDefinitionIdentifierValidator.php
 
 		-
-			message: '#^Parameter \#2 \$value of method Symfony\\Component\\Validator\\Violation\\ConstraintViolationBuilderInterface\:\:setParameter\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/lib/Validator/Constraints/UniqueFieldDefinitionIdentifierValidator.php
-
-		-
 			message: '#^Access to an undefined property Symfony\\Component\\Validator\\Constraint\:\:\$message\.$#'
 			identifier: property.notFound
 			count: 1

@@ -20,7 +20,7 @@ use Ibexa\Core\Base\Exceptions\NotFoundException;
 use JMS\TranslationBundle\Annotation\Desc;
 use ProxyManager\Proxy\LazyLoadingInterface;
 use ProxyManager\Proxy\ValueHolderInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 

@@ -18,7 +18,7 @@ use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
+use Symfony\Component\Validator\Violation\ConstraintViolationBuilder;
 
 class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
 {
@@ -70,9 +70,7 @@ class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
     {
         $this->locationService->method('count')->willReturn(15);
 
-        $constraintViolationBuilder = $this
-            ->getMockBuilder(ConstraintViolationBuilderInterface::class)
-            ->getMock();
+        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilder::class);
 
         $constraintViolationBuilder
             ->method('setParameter')

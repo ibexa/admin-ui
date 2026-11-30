@@ -16,7 +16,7 @@ use Ibexa\Core\Repository\Values\ContentType\ContentTypeDraft;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
+use Symfony\Component\Validator\Violation\ConstraintViolationBuilder;
 
 class UniqueFieldDefinitionIdentifierValidatorTest extends TestCase
 {
@@ -69,7 +69,7 @@ class UniqueFieldDefinitionIdentifierValidatorTest extends TestCase
     {
         $identifier = 'foo';
         $constraint = new UniqueFieldDefinitionIdentifier();
-        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilderInterface::class);
+        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilder::class);
         $this->executionContext
             ->expects($this->once())
             ->method('buildViolation')
