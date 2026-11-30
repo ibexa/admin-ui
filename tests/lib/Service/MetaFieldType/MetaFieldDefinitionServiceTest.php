@@ -75,8 +75,8 @@ final class MetaFieldDefinitionServiceTest extends TestCase
             ->willReturn(self::DEFAULT_FIELD_GROUP);
 
         $this->languageService
-            ->method('getDefaultLanguageCode')
-            ->willReturn('eng-GB');
+            ->method('getConfiguredLanguageCodes')
+            ->willReturn(['eng-GB']);
         $this->languageService
             ->method('loadLanguageListByCode')
             ->willReturn(['eng-GB' => new Language(['languageCode' => 'eng-GB'])]);
@@ -282,12 +282,10 @@ final class MetaFieldDefinitionServiceTest extends TestCase
 
     public function testAddMetaFieldDefinitionsUsesFirstConfiguredLanguageThatExists(): void
     {
-        $configResolver = self::createStub(ConfigResolverInterface::class);
-        $configResolver->method('getParameter')->willReturnMap([
-            ['languages', null, null, ['eng-GB', 'pol-PL']],
-        ]);
-
         $languageService = self::createStub(LanguageService::class);
+        $languageService
+            ->method('getConfiguredLanguageCodes')
+            ->willReturn(['eng-GB', 'pol-PL']);
         $languageService
             ->method('loadLanguageListByCode')
             ->willReturn(['pol-PL' => new Language(['languageCode' => 'pol-PL'])]);
@@ -316,7 +314,7 @@ final class MetaFieldDefinitionServiceTest extends TestCase
                 )
             );
 
-        $this->createMetaFieldDefinitionService($configResolver, $languageService)
+        $this->createMetaFieldDefinitionService($this->configResolver, $languageService)
             ->addMetaFieldDefinitions($contentType);
     }
 
@@ -336,7 +334,7 @@ final class MetaFieldDefinitionServiceTest extends TestCase
             $this->contentTypeService,
             $this->fieldTypeService,
             $this->fieldsGroupsList,
-            new MainLanguageResolver($configResolver, $languageService),
+            new MainLanguageResolver($languageService),
             $localeConverter,
             $translator
         );
