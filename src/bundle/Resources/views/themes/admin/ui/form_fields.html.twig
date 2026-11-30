@@ -5,7 +5,9 @@
 
 {%- block button_widget -%}
     {%- set attr = attr|merge({class: (attr.class|default('ids-btn ids-btn--secondary ids-btn--medium'))|trim}) -%}
-    {{- parent() -}}
+    <button type="{{ type|default('button') }}" {{ block('button_attributes') }}>
+        {{- block('form_label_content') -}}
+    </button>
 {%- endblock button_widget %}
 
 {%- block submit_widget -%}

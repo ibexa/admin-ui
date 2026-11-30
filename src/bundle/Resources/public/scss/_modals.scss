@@ -53,6 +53,11 @@
 
     .modal-footer {
         @include modal-footer();
+
+        > form {
+            display: flex;
+            gap: var(--bs-modal-footer-gap);
+        }
     }
 
     &__loader {
