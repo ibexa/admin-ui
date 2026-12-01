@@ -51,11 +51,26 @@
             }
 
             &__link {
+                position: relative;
                 gap: calculateRem(2px);
                 width: calculateRem(64px);
                 height: calculateRem(64px);
                 padding-block: calculateRem(8px);
                 color: $ibexa-color-white;
+
+                &:focus-visible {
+                    border-radius: 0;
+                    box-shadow: none;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        inset: calculateRem(4px);
+                        border: calculateRem(1px) solid $ibexa-color-white;
+                        border-radius: calculateRem(8px);
+                        box-shadow: $box-shadow-focus-dark_surface;
+                    }
+                }
             }
 
             &__link:not(.ibexa-app-switcher__link--active):hover {
@@ -65,6 +80,11 @@
             &__link--active {
                 background-color: $ibexa-color-white;
                 color: $ibexa-color-black;
+
+                &:focus-visible::after {
+                    border-color: $ibexa-color-primary;
+                    box-shadow: $box-shadow-focus-primary;
+                }
             }
 
             &__link-icon {
