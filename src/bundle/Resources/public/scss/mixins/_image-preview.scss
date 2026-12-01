@@ -67,6 +67,7 @@
         }
 
         &__meta {
+            flex: 1 1 calculateRem(263px);
             display: flex;
             flex-direction: column;
             gap: calculateRem(16px);
