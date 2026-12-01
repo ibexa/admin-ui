@@ -61,6 +61,12 @@
 
     &__brand {
         display: inline-block;
+
+        &:focus-visible {
+            box-shadow:
+                0 0 0 calculateRem(1px) $ibexa-color-white,
+                $box-shadow-focus-dark_surface;
+        }
     }
 
     &__brand-image {
