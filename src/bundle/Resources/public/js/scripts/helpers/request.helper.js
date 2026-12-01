@@ -1,7 +1,7 @@
 import { getTranslator } from './context.helper';
 
 const defaultGetErrorMessage = (error = {}) => error.errorMessage ?? error.detail;
-const getDetailedErrorMessage = (error = {}) => error.errorDescription ?? error.errorMessage ?? error.detail;
+const getDetailedErrorMessage = (error = {}) => error.errorDescription || error.errorMessage || error.detail;
 
 const getErrorMessageObject = (response) => {
     const responseErrorMessage = response.json().then((jsonResponse) => {
