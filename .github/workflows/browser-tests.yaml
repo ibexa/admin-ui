@@ -17,6 +17,8 @@ jobs:
             test-setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
             job-count: 2
             timeout: 40
+            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
+            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
         secrets: inherit
     admin-ui-headless:
         name: "AdminUI-Headless"
@@ -28,6 +30,8 @@ jobs:
             test-setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
             job-count: 2
             timeout: 40
+            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
+            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
         secrets: inherit
     admin-ui-experience-commerce:
         name: "AdminUI-Experience/Commerce"
@@ -39,6 +43,8 @@ jobs:
             test-setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
             job-count: 2
             timeout: 40
+            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
+            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
         secrets: inherit
     page-builder:
         name: "Basic Page Builder tests"
@@ -48,4 +54,6 @@ jobs:
             test-suite:  '--profile=browser --suite=personas'
             test-setup-phase-1: '--profile=setup --suite=personas --tags=@setup --mode=standard'
             timeout: 40
+            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
+            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
         secrets: inherit
