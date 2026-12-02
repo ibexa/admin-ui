@@ -14,10 +14,10 @@
         fitSections();
     });
     const getVisibleSections = () => {
-        let sectionGroupNode = formContainerNode;
-
-        sectionGroupNode = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active') ?? sectionGroupNode;
-        sectionGroupNode = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group') ?? sectionGroupNode;
+        const sectionGroupNode =
+            formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active') ??
+            formContainerNode.querySelector('.ibexa-anchor-navigation__section-group') ??
+            formContainerNode;
 
         const sections = sectionGroupNode.querySelectorAll('.ibexa-anchor-navigation__section');
 
@@ -146,9 +146,13 @@
         const currHashId = getTabHash(target);
         const prevMainContentTabs = doc.querySelectorAll(`[data-id="${prevHashId}"]`);
         const currMainContentTabs = doc.querySelectorAll(`[data-id="${currHashId}"]`);
+        const prevMenuSections = doc.querySelector(`.ibexa-anchor-navigation-menu__sections${prevHashId}`);
+        const currMenuSections = doc.querySelector(`.ibexa-anchor-navigation-menu__sections${currHashId}`);
 
         prevMainContentTabs?.forEach((tab) => tab.classList.toggle('ibexa-anchor-navigation__section-group--active', false));
         currMainContentTabs?.forEach((tab) => tab.classList.toggle('ibexa-anchor-navigation__section-group--active', true));
+        prevMenuSections?.classList.toggle('ibexa-anchor-navigation-menu__sections--active', false);
+        currMenuSections?.classList.toggle('ibexa-anchor-navigation-menu__sections--active', true);
         initFitSection();
     };
     const attachMenuSectionsEvents = () => {
