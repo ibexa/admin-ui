@@ -19,13 +19,17 @@ use Ibexa\AdminUi\Permission\LookupLimitationsTransformer;
 use Ibexa\Contracts\AdminUi\Permission\PermissionCheckerInterface;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LanguageService;
+use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\ChoiceList\Loader\ChoiceLoaderInterface;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ContentCreateType extends AbstractType
@@ -44,6 +48,8 @@ class ContentCreateType extends AbstractType
     /** @var PermissionCheckerInterface */
     private $permissionChecker;
 
+    private LocationService $locationService;
+
     /**
      * @param LanguageService $languageService
      * @param ChoiceLoaderInterface $languageChoiceLoader
@@ -55,13 +61,15 @@ class ContentCreateType extends AbstractType
         ContentCreateContentTypeChoiceLoader $contentCreateContentTypeChoiceLoader,
         ChoiceLoaderInterface $languageChoiceLoader,
         PermissionCheckerInterface $permissionChecker,
-        LookupLimitationsTransformer $lookupLimitationsTransformer
+        LookupLimitationsTransformer $lookupLimitationsTransformer,
+        LocationService $locationService
     ) {
         $this->languageService = $languageService;
         $this->contentCreateContentTypeChoiceLoader = $contentCreateContentTypeChoiceLoader;
         $this->languageChoiceLoader = $languageChoiceLoader;
         $this->permissionChecker = $permissionChecker;
         $this->lookupLimitationsTransformer = $lookupLimitationsTransformer;
+        $this->locationService = $locationService;
     }
 
     /**
@@ -92,14 +100,7 @@ class ContentCreateType extends AbstractType
             ->add(
                 'content_type',
                 ContentTypeChoiceType::class,
-                [
-                    'label' => false,
-                    'multiple' => false,
-                    'expanded' => true,
-                    'choice_loader' => $this->contentCreateContentTypeChoiceLoader
-                        ->setTargetLocation($location)
-                        ->setRestrictedContentTypeIds($restrictedContentTypesIds),
-                ]
+                $this->getContentTypeOptions($location, $restrictedContentTypesIds)
             )
             ->add(
                 'parent_location',
@@ -109,12 +110,7 @@ class ContentCreateType extends AbstractType
             ->add(
                 'language',
                 LanguageChoiceType::class,
-                [
-                    'label' => false,
-                    'multiple' => false,
-                    'expanded' => false,
-                    'choice_loader' => new ContentCreateLanguageChoiceLoader($this->languageChoiceLoader, $restrictedLanguageCodes),
-                ]
+                $this->getLanguageOptions($restrictedLanguageCodes)
             )
             ->add(
                 'create',
@@ -124,6 +120,12 @@ class ContentCreateType extends AbstractType
                         'content_draft_create_type.create',
                 ]
             );
+
+        if ($location === null) {
+            $builder->addEventListener(FormEvents::PRE_SUBMIT, function (FormEvent $event): void {
+                $this->rebuildChoicesForSubmittedLocation($event);
+            });
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver)
@@ -133,6 +135,76 @@ class ContentCreateType extends AbstractType
                 'data_class' => ContentCreateData::class,
                 'translation_domain' => 'forms',
             ]);
+    }
+
+    /**
+     * Rebuilds the content type and language choices for the submitted parent location.
+     *
+     * @throws InvalidArgumentException
+     * @throws BadStateException
+     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws NotFoundException
+     */
+    private function rebuildChoicesForSubmittedLocation(FormEvent $event): void
+    {
+        $data = $event->getData();
+        if (!is_array($data) || !is_numeric($data['parent_location'] ?? null)) {
+            return;
+        }
+
+        try {
+            $location = $this->locationService->loadLocation((int)$data['parent_location']);
+        } catch (NotFoundException | UnauthorizedException $e) {
+            return;
+        }
+
+        $limitationsValues = $this->getLimitationValuesForLocation($location);
+
+        $event->getForm()
+            ->add(
+                'content_type',
+                ContentTypeChoiceType::class,
+                $this->getContentTypeOptions($location, $limitationsValues[Limitation::CONTENTTYPE])
+            )
+            ->add(
+                'language',
+                LanguageChoiceType::class,
+                $this->getLanguageOptions($limitationsValues[Limitation::LANGUAGE])
+            );
+    }
+
+    /**
+     * @param array<int> $restrictedContentTypeIds
+     *
+     * @return array{label: false, multiple: false, expanded: true, choice_loader: ContentCreateContentTypeChoiceLoader}
+     */
+    private function getContentTypeOptions(
+        ?Location $location,
+        array $restrictedContentTypeIds
+    ): array {
+        return [
+            'label' => false,
+            'multiple' => false,
+            'expanded' => true,
+            'choice_loader' => $this->contentCreateContentTypeChoiceLoader
+                ->setTargetLocation($location)
+                ->setRestrictedContentTypeIds($restrictedContentTypeIds),
+        ];
+    }
+
+    /**
+     * @param array<string> $restrictedLanguageCodes
+     *
+     * @return array{label: false, multiple: false, expanded: false, choice_loader: ContentCreateLanguageChoiceLoader}
+     */
+    private function getLanguageOptions(array $restrictedLanguageCodes): array
+    {
+        return [
+            'label' => false,
+            'multiple' => false,
+            'expanded' => false,
+            'choice_loader' => new ContentCreateLanguageChoiceLoader($this->languageChoiceLoader, $restrictedLanguageCodes),
+        ];
     }
 
     /**
