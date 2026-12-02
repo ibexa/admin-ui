@@ -66,6 +66,7 @@
         "dama/doctrine-test-bundle": "^8.2",
         "deptrac/deptrac": "^4.7",
         "ext-zip": "*",
+        "doctrine/doctrine-migrations-bundle": "^3.2",
         "friends-of-behat/mink-extension": "^3.0@alpha",
         "ibexa/admin-ui-assets": "dev-6.0-next",
         "ibexa/behat": "~6.0.x-dev",
