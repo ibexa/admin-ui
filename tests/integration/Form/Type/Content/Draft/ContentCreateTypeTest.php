@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Integration\AdminUi\Form\Type\Content\Draft;
 
 use Ibexa\AdminUi\Form\Data\Content\Draft\ContentCreateData;
 use Ibexa\AdminUi\Form\Factory\FormFactory;
+use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Test\IbexaKernelTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -57,6 +58,19 @@ final class ContentCreateTypeTest extends IbexaKernelTestCase
             new ContentCreateData()
         );
         $form->submit(self::getSubmittedData(self::MEDIA_LOCATION_ID));
+
+        self::assertTrue($form->isValid(), (string)$form->getErrors(true));
+    }
+
+    public function testFormKeepsContentTypesOfItsLocationWhenAnotherFormIsBuiltBeforeItsSubmit(): void
+    {
+        $this->offerContentGroupOnlyInRootLocation();
+        $formFactory = self::getServiceByClassName(FormFactory::class);
+        $rootLocation = self::getServiceByClassName(LocationService::class)->loadLocation(self::ROOT_LOCATION_ID);
+
+        $form = $formFactory->createContent(new ContentCreateData(null, $rootLocation), 'content_create');
+        $formFactory->createContent(null, 'content_tree_content_create');
+        $form->submit(self::getSubmittedData(self::ROOT_LOCATION_ID));
 
         self::assertTrue($form->isValid(), (string)$form->getErrors(true));
     }

@@ -11,6 +11,7 @@ namespace Ibexa\AdminUi\Form\Type\Content\Draft;
 use Ibexa\AdminUi\Form\Data\Content\Draft\ContentCreateData;
 use Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentCreateContentTypeChoiceLoader;
 use Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentCreateLanguageChoiceLoader;
+use Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentTypeChoiceLoader;
 use Ibexa\AdminUi\Form\Type\ChoiceList\Loader\LanguageChoiceLoader;
 use Ibexa\AdminUi\Form\Type\Content\LocationType;
 use Ibexa\AdminUi\Form\Type\ContentType\ContentTypeChoiceType;
@@ -34,6 +35,7 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * @extends \Symfony\Component\Form\AbstractType<\Ibexa\AdminUi\Form\Data\Content\Draft\ContentCreateData>
@@ -42,7 +44,8 @@ class ContentCreateType extends AbstractType
 {
     public function __construct(
         protected readonly LanguageService $languageService,
-        private readonly ContentCreateContentTypeChoiceLoader $contentCreateContentTypeChoiceLoader,
+        private readonly ContentTypeChoiceLoader $contentTypeChoiceLoader,
+        private readonly EventDispatcherInterface $eventDispatcher,
         private readonly LanguageChoiceLoader $languageChoiceLoader,
         private readonly LookupLimitationsTransformer $lookupLimitationsTransformer,
         private readonly LimitationResolverInterface $limitationResolver,
@@ -192,9 +195,12 @@ class ContentCreateType extends AbstractType
             'label' => false,
             'multiple' => false,
             'expanded' => true,
-            'choice_loader' => $this->contentCreateContentTypeChoiceLoader
-                ->setTargetLocation($location)
-                ->setRestrictedContentTypeIds($restrictedContentTypeIds),
+            'choice_loader' => new ContentCreateContentTypeChoiceLoader(
+                $this->contentTypeChoiceLoader,
+                $this->eventDispatcher,
+                $location,
+                $restrictedContentTypeIds
+            ),
         ];
     }
 
