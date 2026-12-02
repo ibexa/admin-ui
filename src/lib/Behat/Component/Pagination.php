@@ -31,9 +31,10 @@ final class Pagination extends Component
         $this->getHTMLPage()
             ->setTimeout(3)
             ->findAll(new VisibleCSSLocator('backToTopBtn', '.ibexa-back-to-top__btn--visible'));
-        $this->getHTMLPage()->find($this->getLocator('nextButton'));
+        $nextButton = $this->getLocator('nextButton');
+        $this->getHTMLPage()->setTimeout(3)->find($nextButton);
         // "Ask AI" can cover the button at the bottom of the page, so a native click gets intercepted
-        $this->getHTMLPage()->executeJavaScript("document.querySelector('.pagination .page-item.next .page-link').click();");
+        $this->getHTMLPage()->executeJavaScript(sprintf("document.querySelector('%s').click();", $nextButton->getSelector()));
         $this->getHTMLPage()->setTimeout(10)->waitUntil(function () use ($currentPage): bool {
             $activePge = (int) $this->getHTMLPage()->find($this->getLocator('currentPage'))->getText();
 
@@ -49,7 +50,7 @@ final class Pagination extends Component
     protected function specifyLocators(): array
     {
         return [
-            new VisibleCSSLocator('nextButton', '.pagination .page-item.next:not(.disabled)'),
+            new VisibleCSSLocator('nextButton', '.pagination .page-item.next:not(.disabled) .page-link'),
             new VisibleCSSLocator('currentPage', '.pagination .page-item.active'),
         ];
     }
