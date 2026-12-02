@@ -46,13 +46,14 @@ const ContentTypeSelector = () => {
                                 return (
                                     <li key={contentType.identifier} className="c-content-type-selector-list__item">
                                         <div className="ids-choice-input-field">
-                                            <CheckboxInput
-                                                id={`ibexa-search-content-type-${contentType.identifier}`}
-                                                className="c-content-type-selector-list__checkbox"
-                                                value={contentType.identifier}
-                                                onChange={() => handleContentTypeSelect(contentType.identifier)}
-                                                checked={selectedContentTypes.includes(contentType.identifier)}
-                                            />
+                                            <div className="ids-choice-input-field__input-wrapper c-content-type-selector-list__checkbox">
+                                                <CheckboxInput
+                                                    id={`ibexa-search-content-type-${contentType.identifier}`}
+                                                    value={contentType.identifier}
+                                                    onChange={() => handleContentTypeSelect(contentType.identifier)}
+                                                    checked={selectedContentTypes.includes(contentType.identifier)}
+                                                />
+                                            </div>
                                             <label
                                                 className="ids-choice-input-label ids-choice-input-field__label c-content-type-selector-list__label"
                                                 htmlFor={`ibexa-search-content-type-${contentType.identifier}`}
