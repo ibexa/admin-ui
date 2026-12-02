@@ -30,6 +30,7 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ContentCreateType extends AbstractType
@@ -96,11 +97,14 @@ class ContentCreateType extends AbstractType
             $restrictedLanguageCodes = $limitationsValues[Limitation::LANGUAGE];
         }
 
+        $contentTypeOptions = $this->getContentTypeOptions($location, $restrictedContentTypesIds);
+        $languageOptions = $this->getLanguageOptions($restrictedLanguageCodes);
+
         $builder
             ->add(
                 'content_type',
                 ContentTypeChoiceType::class,
-                $this->getContentTypeOptions($location, $restrictedContentTypesIds)
+                $contentTypeOptions
             )
             ->add(
                 'parent_location',
@@ -110,7 +114,7 @@ class ContentCreateType extends AbstractType
             ->add(
                 'language',
                 LanguageChoiceType::class,
-                $this->getLanguageOptions($restrictedLanguageCodes)
+                $languageOptions
             )
             ->add(
                 'create',
@@ -122,9 +126,16 @@ class ContentCreateType extends AbstractType
             );
 
         if ($location === null) {
-            $builder->addEventListener(FormEvents::PRE_SUBMIT, function (FormEvent $event): void {
-                $this->rebuildChoicesForSubmittedLocation($event);
-            });
+            $builder->addEventListener(
+                FormEvents::PRE_SUBMIT,
+                function (FormEvent $event) use ($contentTypeOptions, $languageOptions): void {
+                    $this->rebuildChoicesForSubmittedLocation(
+                        $event,
+                        $contentTypeOptions['choice_loader'],
+                        $languageOptions['choice_loader']
+                    );
+                }
+            );
         }
     }
 
@@ -145,8 +156,11 @@ class ContentCreateType extends AbstractType
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      * @throws NotFoundException
      */
-    private function rebuildChoicesForSubmittedLocation(FormEvent $event): void
-    {
+    private function rebuildChoicesForSubmittedLocation(
+        FormEvent $event,
+        ContentCreateContentTypeChoiceLoader $contentTypeChoiceLoader,
+        ContentCreateLanguageChoiceLoader $languageChoiceLoader
+    ): void {
         $data = $event->getData();
         if (!is_array($data) || !is_numeric($data['parent_location'] ?? null)) {
             return;
@@ -158,19 +172,37 @@ class ContentCreateType extends AbstractType
             return;
         }
 
+        $form = $event->getForm();
         $limitationsValues = $this->getLimitationValuesForLocation($location);
 
-        $event->getForm()
-            ->add(
+        if ($this->isFieldBuiltWith($form, 'content_type', $contentTypeChoiceLoader)) {
+            $form->add(
                 'content_type',
                 ContentTypeChoiceType::class,
                 $this->getContentTypeOptions($location, $limitationsValues[Limitation::CONTENTTYPE])
-            )
-            ->add(
+            );
+        }
+
+        if ($this->isFieldBuiltWith($form, 'language', $languageChoiceLoader)) {
+            $form->add(
                 'language',
                 LanguageChoiceType::class,
                 $this->getLanguageOptions($limitationsValues[Limitation::LANGUAGE])
             );
+        }
+    }
+
+    /**
+     * Tells whether a field still uses the choice loader this type built it with, and not a field of a type extending this one.
+     *
+     * @param FormInterface<ContentCreateData> $form
+     */
+    private function isFieldBuiltWith(
+        FormInterface $form,
+        string $name,
+        ChoiceLoaderInterface $choiceLoader
+    ): bool {
+        return $form->has($name) && $form->get($name)->getConfig()->getOption('choice_loader') === $choiceLoader;
     }
 
     /**

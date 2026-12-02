@@ -8,10 +8,12 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\AdminUi\Form\Type\Content\Draft;
 
+use Ibexa\AdminUi\Form\Data\Content\Draft\ContentCreateData;
 use Ibexa\AdminUi\Form\Factory\FormFactory;
 use Ibexa\AdminUi\Form\Type\Event\ContentCreateContentTypeChoiceLoaderEvent;
 use Ibexa\Contracts\Core\Test\IbexaKernelTestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Form\FormFactoryInterface;
 
 final class ContentCreateTypeTest extends IbexaKernelTestCase
 {
@@ -40,8 +42,31 @@ final class ContentCreateTypeTest extends IbexaKernelTestCase
         int $parentLocationId,
         bool $isValid
     ): void {
-        $eventDispatcher = self::getServiceByClassName(EventDispatcherInterface::class, 'event_dispatcher');
-        $eventDispatcher->addListener(
+        $this->offerContentGroupOnlyInRootLocation();
+
+        $form = self::getServiceByClassName(FormFactory::class)->createContent(null, 'content_create');
+        $form->submit(self::getSubmittedData($parentLocationId));
+
+        self::assertSame($isValid, $form->isValid(), (string)$form->getErrors(true));
+    }
+
+    public function testContentTypeFieldReplacedByExtendingTypeIsKept(): void
+    {
+        $this->offerContentGroupOnlyInRootLocation();
+
+        $form = self::getServiceByClassName(FormFactoryInterface::class, 'form.factory')->createNamed(
+            'content_create',
+            ContentTypeReplacingContentCreateType::class,
+            new ContentCreateData()
+        );
+        $form->submit(self::getSubmittedData(self::MEDIA_LOCATION_ID));
+
+        self::assertTrue($form->isValid(), (string)$form->getErrors(true));
+    }
+
+    private function offerContentGroupOnlyInRootLocation(): void
+    {
+        self::getServiceByClassName(EventDispatcherInterface::class, 'event_dispatcher')->addListener(
             ContentCreateContentTypeChoiceLoaderEvent::RESOLVE_CONTENT_TYPES,
             static function (ContentCreateContentTypeChoiceLoaderEvent $event): void {
                 $targetLocation = $event->getTargetLocation();
@@ -50,14 +75,17 @@ final class ContentCreateTypeTest extends IbexaKernelTestCase
                 }
             }
         );
+    }
 
-        $form = self::getServiceByClassName(FormFactory::class)->createContent(null, 'content_create');
-        $form->submit([
+    /**
+     * @return array{content_type: string, parent_location: string, language: string}
+     */
+    private static function getSubmittedData(int $parentLocationId): array
+    {
+        return [
             'content_type' => 'folder',
             'parent_location' => (string)$parentLocationId,
             'language' => 'eng-GB',
-        ]);
-
-        self::assertSame($isValid, $form->isValid(), (string)$form->getErrors(true));
+        ];
     }
 }

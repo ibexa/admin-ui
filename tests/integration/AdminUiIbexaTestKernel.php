@@ -35,6 +35,7 @@ use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 
@@ -90,6 +91,8 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield from parent::getExposedServicesById();
 
         yield 'event_dispatcher' => EventDispatcherInterface::class;
+
+        yield 'form.factory' => FormFactoryInterface::class;
     }
 
     public function registerContainerConfiguration(LoaderInterface $loader): void
