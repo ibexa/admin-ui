@@ -213,9 +213,10 @@
 
         toggleBranch(branchElement, shouldBeExpanded = true) {
             const topBranch = this.triggerElement.branchElement;
+            const isExpanded = !branchElement.classList.contains('ibexa-popup-menu--hidden');
             const searchInput = branchElement.querySelector('.ibexa-multilevel-popup-menu__search-input');
 
-            if (searchInput?.value !== '') {
+            if (isExpanded !== shouldBeExpanded && searchInput?.value !== '') {
                 searchInput.value = '';
                 searchInput.dispatchEvent(new Event('input'));
             }
