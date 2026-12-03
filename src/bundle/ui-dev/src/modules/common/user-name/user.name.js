@@ -26,7 +26,9 @@ const UserName = ({ userId, name, thumbnail, contentTypeIdentifier }) => {
                         iconExtraClasses="ibexa-icon--small-medium"
                     />
                 </span>
-                <span className="c-user-name__text ibexa-user-name__text">{name}</span>
+                <span className="c-user-name__text ibexa-user-name__text" title={name}>
+                    {name}
+                </span>
             </a>
         );
     }
@@ -39,7 +41,9 @@ const UserName = ({ userId, name, thumbnail, contentTypeIdentifier }) => {
                     iconExtraClasses="ibexa-icon--small-medium"
                 />
             </span>
-            <span className="c-user-name__text ibexa-user-name__text">{name}</span>
+            <span className="c-user-name__text ibexa-user-name__text" title={name}>
+                {name}
+            </span>
         </div>
     );
 };
