@@ -31,15 +31,14 @@ use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
  */
 final class FieldDefinitionDefaultValueValidatorTest extends TestCase
 {
-    private const COUNTRIES_INFO = [
+    private const array COUNTRIES_INFO = [
         'BE' => ['Name' => 'Belgium', 'Alpha2' => 'BE', 'Alpha3' => 'BEL', 'IDC' => 32],
         'FR' => ['Name' => 'France', 'Alpha2' => 'FR', 'Alpha3' => 'FRA', 'IDC' => 33],
     ];
 
-    private const INTEGER_DEFAULT_VALUE = 50;
+    private const int INTEGER_DEFAULT_VALUE = 50;
 
-    /** @var ExecutionContextInterface&MockObject */
-    private ExecutionContextInterface $executionContext;
+    private ExecutionContextInterface & MockObject $executionContext;
 
     private FieldDefinitionDefaultValueValidator $validator;
 
@@ -153,7 +152,7 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
             'fieldGroup' => 'meta',
             'position' => 3,
             'fieldTypeIdentifier' => 'country_type',
-            'isTranslatable' => true,
+            'isTranslatable' => false,
             'isThumbnail' => true,
             'isRequired' => true,
             'isInfoCollector' => true,
@@ -173,7 +172,7 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
         $storedProperties = self::getPropertyValues($storedFieldDefinition);
         $defaultProperties = (new ReflectionClass(FieldDefinition::class))->getDefaultProperties();
         foreach ($storedProperties as $name => $storedValue) {
-            self::assertNotSame($defaultProperties[$name], $storedValue, sprintf('Set "%s" of the stored field definition.', $name));
+            self::assertNotSame($defaultProperties[$name] ?? null, $storedValue, sprintf('Set "%s" of the stored field definition.', $name));
         }
 
         $validatedFieldDefinition = null;
@@ -281,7 +280,6 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
     {
         $values = [];
         foreach ((new ReflectionClass($fieldDefinition))->getProperties() as $property) {
-            $property->setAccessible(true);
             $values[$property->getName()] = $property->getValue($fieldDefinition);
         }
 
