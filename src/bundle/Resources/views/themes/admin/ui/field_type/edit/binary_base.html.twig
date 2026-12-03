@@ -22,7 +22,7 @@
 
     {% set has_error = false %}
     {% for error in form.parent.parent.parent.vars.errors %}
-        {% if error.origin == form.vars.errors.form %}
+        {% if error.origin is same as(form.vars.errors.form) %}
             {% set has_error = true %}
         {% endif %}
     {% endfor %}
