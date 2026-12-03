@@ -4,8 +4,41 @@
 {% use '@ibexadesign/ui/form_fields/dropdown_widget.html.twig' %}
 
 {%- block button_widget -%}
-    {%- set attr = attr|merge({class: (attr.class|default('ids-btn ids-btn--secondary ids-btn--medium'))|trim}) -%}
-    {{- parent() -}}
+    {%- set button_type = 'secondary' -%}
+    {%- set button_size = 'medium' -%}
+    {%- set button_classes = [] -%}
+    {%- for class_name in (attr.class|default('ids-btn ids-btn--secondary ids-btn--medium'))|split(' ')|filter((name) => name is not empty) -%}
+        {%- set modifier = class_name starts with 'ids-btn--' ? class_name|slice('ids-btn--'|length) : null -%}
+        {%- if modifier in ['primary', 'secondary', 'tertiary', 'secondary-alt', 'tertiary-alt'] -%}
+            {%- set button_type = modifier -%}
+        {%- elseif modifier in ['small', 'medium', 'none'] -%}
+            {%- set button_size = modifier -%}
+        {%- elseif class_name != 'ids-btn' -%}
+            {%- set button_classes = button_classes|merge([class_name]) -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- set button_attr = attr
+        |filter((value, key) => key not in ['class', 'disabled', 'type', 'size', 'htmlType', 'icon', 'icon_url', 'icon_position', 'label'] and value is not same as(false))
+        |map((value, key) => key in ['placeholder', 'title'] and translation_domain is not same as(false) and value is not null
+            ? value|trans(attr_translation_parameters, translation_domain)
+            : value)
+        |merge({
+            class: button_classes|join(' '),
+        }) -%}
+    {%- set button_label -%}
+        {{- block('form_label_content') -}}
+    {%- endset -%}
+    <twig:ibexa:button
+        id="{{ id }}"
+        name="{{ full_name }}"
+        :type="button_type"
+        :size="button_size"
+        :htmlType="type|default('button')"
+        :disabled="disabled or attr.disabled|default(false)"
+        {{ ...button_attr }}
+    >
+        {{ button_label }}
+    </twig:ibexa:button>
 {%- endblock button_widget %}
 
 {%- block submit_widget -%}
