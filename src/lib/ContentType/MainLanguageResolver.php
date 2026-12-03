@@ -10,30 +10,22 @@ namespace Ibexa\AdminUi\ContentType;
 
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 
 /**
  * Resolves the language in which content types are created and edited by default.
  *
- * It is the first language from the SiteAccess "languages" setting that exists in the repository,
- * so a configured language missing from the database (e.g. eng-GB) does not block content type editing.
+ * It is the first configured language (see {@see LanguageService::getConfiguredLanguageCodes()}) that exists
+ * in the repository, so a configured language missing from the database (e.g. eng-GB) does not block content
+ * type editing.
  *
  * @internal
  */
-final class MainLanguageResolver
+final readonly class MainLanguageResolver
 {
-    private ConfigResolverInterface $configResolver;
-
-    private LanguageService $languageService;
-
     public function __construct(
-        ConfigResolverInterface $configResolver,
-        LanguageService $languageService
-    ) {
-        $this->configResolver = $configResolver;
-        $this->languageService = $languageService;
-    }
+        private LanguageService $languageService
+    ) {}
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException if none of the configured languages exists
@@ -63,12 +55,6 @@ final class MainLanguageResolver
      */
     public function getLanguageCodes(): array
     {
-        /** @var list<string>|null $languageCodes */
-        $languageCodes = $this->configResolver->getParameter('languages');
-        if (is_array($languageCodes) && $languageCodes !== []) {
-            return $languageCodes;
-        }
-
-        return [$this->languageService->getDefaultLanguageCode()];
+        return $this->languageService->getConfiguredLanguageCodes();
     }
 }

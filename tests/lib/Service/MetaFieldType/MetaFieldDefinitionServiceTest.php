@@ -75,8 +75,8 @@ final class MetaFieldDefinitionServiceTest extends TestCase
             ->willReturn(self::DEFAULT_FIELD_GROUP);
 
         $this->languageService
-            ->method('getDefaultLanguageCode')
-            ->willReturn('eng-GB');
+            ->method('getConfiguredLanguageCodes')
+            ->willReturn(['eng-GB']);
         $this->languageService
             ->method('loadLanguageListByCode')
             ->willReturn(['eng-GB' => new Language(['languageCode' => 'eng-GB'])]);
@@ -282,15 +282,22 @@ final class MetaFieldDefinitionServiceTest extends TestCase
 
     public function testAddMetaFieldDefinitionsUsesFirstConfiguredLanguageThatExists(): void
     {
-        $configResolver = self::createStub(ConfigResolverInterface::class);
-        $configResolver->method('getParameter')->willReturnMap([
-            ['languages', null, null, ['eng-GB', 'pol-PL']],
-        ]);
-
         $languageService = self::createStub(LanguageService::class);
         $languageService
+            ->method('getConfiguredLanguageCodes')
+            ->willReturn(['ger-DE', 'eng-GB', 'pol-PL']);
+        // The repository lists the existing languages in a different order than the configuration
+        $languageService
             ->method('loadLanguageListByCode')
-            ->willReturn(['pol-PL' => new Language(['languageCode' => 'pol-PL'])]);
+            ->willReturnCallback(
+                static fn (array $languageCodes): array => array_intersect_key(
+                    [
+                        'pol-PL' => new Language(['languageCode' => 'pol-PL']),
+                        'eng-GB' => new Language(['languageCode' => 'eng-GB']),
+                    ],
+                    array_flip($languageCodes)
+                )
+            );
 
         $contentType = $this->createContentTypeDraft([]);
 
@@ -312,11 +319,11 @@ final class MetaFieldDefinitionServiceTest extends TestCase
             ->with(
                 $contentType,
                 self::callback(
-                    static fn (FieldDefinitionCreateStruct $struct): bool => $struct->names === ['pol-PL' => 'Label']
+                    static fn (FieldDefinitionCreateStruct $struct): bool => $struct->names === ['eng-GB' => 'Label']
                 )
             );
 
-        $this->createMetaFieldDefinitionService($configResolver, $languageService)
+        $this->createMetaFieldDefinitionService($this->configResolver, $languageService)
             ->addMetaFieldDefinitions($contentType);
     }
 
@@ -336,7 +343,7 @@ final class MetaFieldDefinitionServiceTest extends TestCase
             $this->contentTypeService,
             $this->fieldTypeService,
             $this->fieldsGroupsList,
-            new MainLanguageResolver($configResolver, $languageService),
+            new MainLanguageResolver($languageService),
             $localeConverter,
             $translator
         );
