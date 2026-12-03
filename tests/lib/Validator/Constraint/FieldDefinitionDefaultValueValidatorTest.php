@@ -20,15 +20,15 @@ use Ibexa\Core\FieldType\Integer\Type as IntegerType;
 use Ibexa\Core\FieldType\Integer\Value as IntegerValue;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\ContentType\FieldType;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
 
-/**
- * @covers \Ibexa\AdminUi\Validator\Constraints\FieldDefinitionDefaultValueValidator
- */
+#[CoversClass(FieldDefinitionDefaultValueValidator::class)]
 final class FieldDefinitionDefaultValueValidatorTest extends TestCase
 {
     private const array COUNTRIES_INFO = [
@@ -47,7 +47,7 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
         $countryType = new CountryType(self::COUNTRIES_INFO);
         $integerType = new IntegerType();
 
-        $fieldTypeService = $this->createStub(FieldTypeService::class);
+        $fieldTypeService = self::createStub(FieldTypeService::class);
         $fieldTypeService
             ->method('getFieldType')
             ->willReturnMap([
@@ -60,13 +60,11 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
         $this->validator->initialize($this->executionContext);
     }
 
-    /**
-     * @dataProvider provideDefaultValuesAllowedBySubmittedData
-     */
+    #[DataProvider('provideDefaultValuesAllowedBySubmittedData')]
     public function testValidatesDefaultValueAgainstSubmittedData(FieldDefinitionData $fieldDefinitionData): void
     {
         $this->executionContext
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('buildViolation');
 
         $this->validator->validate($fieldDefinitionData, new FieldDefinitionDefaultValue());
@@ -94,24 +92,22 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideDefaultValuesNotAllowedBySubmittedData
-     */
+    #[DataProvider('provideDefaultValuesNotAllowedBySubmittedData')]
     public function testAddsViolationWhenSubmittedDataDoesNotAllowDefaultValue(FieldDefinitionData $fieldDefinitionData): void
     {
         $violationBuilder = $this->createMock(ConstraintViolationBuilderInterface::class);
         $violationBuilder->method('setParameters')->willReturnSelf();
         $violationBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('atPath')
             ->with('defaultValue')
             ->willReturnSelf();
         $violationBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('addViolation');
 
         $this->executionContext
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildViolation')
             ->willReturn($violationBuilder);
 
@@ -135,7 +131,7 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
     public function testSkipsStoredDefaultValueNotSubmittedWithForm(): void
     {
         $this->executionContext
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('buildViolation');
 
         $this->validator->validate(
@@ -176,7 +172,7 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
         }
 
         $validatedFieldDefinition = null;
-        $fieldType = $this->createStub(APIFieldType::class);
+        $fieldType = self::createStub(APIFieldType::class);
         $fieldType
             ->method('validateValue')
             ->willReturnCallback(static function (APIFieldDefinition $fieldDefinition) use (&$validatedFieldDefinition): array {
@@ -185,7 +181,7 @@ final class FieldDefinitionDefaultValueValidatorTest extends TestCase
                 return [];
             });
 
-        $fieldTypeService = $this->createStub(FieldTypeService::class);
+        $fieldTypeService = self::createStub(FieldTypeService::class);
         $fieldTypeService->method('getFieldType')->willReturn($fieldType);
 
         $validator = new FieldDefinitionDefaultValueValidator($fieldTypeService);
