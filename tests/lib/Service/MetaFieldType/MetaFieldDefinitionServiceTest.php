@@ -285,10 +285,19 @@ final class MetaFieldDefinitionServiceTest extends TestCase
         $languageService = self::createStub(LanguageService::class);
         $languageService
             ->method('getConfiguredLanguageCodes')
-            ->willReturn(['eng-GB', 'pol-PL']);
+            ->willReturn(['ger-DE', 'eng-GB', 'pol-PL']);
+        // The repository lists the existing languages in a different order than the configuration
         $languageService
             ->method('loadLanguageListByCode')
-            ->willReturn(['pol-PL' => new Language(['languageCode' => 'pol-PL'])]);
+            ->willReturnCallback(
+                static fn (array $languageCodes): array => array_intersect_key(
+                    [
+                        'pol-PL' => new Language(['languageCode' => 'pol-PL']),
+                        'eng-GB' => new Language(['languageCode' => 'eng-GB']),
+                    ],
+                    array_flip($languageCodes)
+                )
+            );
 
         $contentType = $this->createContentTypeDraft([]);
 
@@ -310,7 +319,7 @@ final class MetaFieldDefinitionServiceTest extends TestCase
             ->with(
                 $contentType,
                 self::callback(
-                    static fn (FieldDefinitionCreateStruct $struct): bool => $struct->names === ['pol-PL' => 'Label']
+                    static fn (FieldDefinitionCreateStruct $struct): bool => $struct->names === ['eng-GB' => 'Label']
                 )
             );
 
