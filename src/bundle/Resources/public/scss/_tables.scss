@@ -223,11 +223,24 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
             word-break: break-all;
-            max-width: calc(40vw + calculateRem(10px));
+            max-width: 40vw;
             width: max-content;
-            margin: calculateRem(-5px) calculateRem(-5px) 0;
-            padding: calculateRem(5px) calculateRem(5px) 0;
+
+            &:has(.ibexa-table__body-cell-link) {
+                display: block;
+                overflow: visible;
+            }
         }
+    }
+
+    &__body-cell-link {
+        display: -webkit-box;
+        line-clamp: 2;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-inline: calculateRem(-2px);
+        padding-inline: calculateRem(2px);
     }
 
     .table &__cell--close-left,
