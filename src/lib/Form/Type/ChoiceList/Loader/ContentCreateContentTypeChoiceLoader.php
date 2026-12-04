@@ -18,36 +18,19 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class ContentCreateContentTypeChoiceLoader implements ChoiceLoaderInterface
 {
-    /** @var array<int> */
-    private array $restrictedContentTypesIds;
-
-    private ?Location $targetLocation = null;
-
-    public function __construct(
-        private readonly ContentTypeChoiceLoader $contentTypeChoiceLoader,
-        private readonly EventDispatcherInterface $eventDispatcher
-    ) {}
-
     /**
      * @param array<int> $restrictedContentTypeIds
      */
-    public function setRestrictedContentTypeIds(array $restrictedContentTypeIds): self
-    {
-        $this->restrictedContentTypesIds = $restrictedContentTypeIds;
-
-        return $this;
-    }
+    public function __construct(
+        private readonly ContentTypeChoiceLoader $contentTypeChoiceLoader,
+        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly ?Location $targetLocation = null,
+        private readonly array $restrictedContentTypeIds = []
+    ) {}
 
     public function getTargetLocation(): ?Location
     {
         return $this->targetLocation;
-    }
-
-    public function setTargetLocation(?Location $targetLocation): self
-    {
-        $this->targetLocation = $targetLocation;
-
-        return $this;
     }
 
     public function loadChoiceList(?callable $value = null): ChoiceListInterface
@@ -61,13 +44,13 @@ final class ContentCreateContentTypeChoiceLoader implements ChoiceLoaderInterfac
 
         $contentTypesGroups = $event->getContentTypeGroups();
 
-        if (empty($this->restrictedContentTypesIds)) {
+        if ($this->restrictedContentTypeIds === []) {
             return new ArrayChoiceList($contentTypesGroups, $value);
         }
 
         foreach ($contentTypesGroups as $group => $contentTypes) {
             $contentTypesGroups[$group] = array_filter($contentTypes, function (ContentType $contentType): bool {
-                return in_array($contentType->id, $this->restrictedContentTypesIds, true);
+                return in_array($contentType->id, $this->restrictedContentTypeIds, true);
             });
         }
 

@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Integration\AdminUi;
 
 use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
 use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
+use Ibexa\AdminUi\Form\Factory\FormFactory;
 use Ibexa\AdminUi\Util\ContentTypeFieldsExtractorInterface;
 use Ibexa\Bundle\AdminUi\IbexaAdminUiBundle;
 use Ibexa\Bundle\ContentForms\IbexaContentFormsBundle;
@@ -29,10 +30,12 @@ use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
 use Ibexa\Contracts\Test\Core\IbexaTestKernel;
 use Ibexa\Rest\Server\Controller\JWT;
+use Ibexa\Tests\Integration\AdminUi\Form\Type\Content\Draft\ContentGroupOfferingSubscriber;
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\UX\TwigComponent\TwigComponentBundle;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
@@ -82,11 +85,17 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeFieldsByExpressionServiceInterface::class;
 
         yield Provider::class;
+
+        yield FormFactory::class;
+
+        yield ContentGroupOfferingSubscriber::class;
     }
 
     protected static function getExposedServicesById(): iterable
     {
         yield from parent::getExposedServicesById();
+
+        yield 'form.factory' => FormFactoryInterface::class;
     }
 
     public function registerContainerConfiguration(LoaderInterface $loader): void
@@ -94,6 +103,7 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         parent::registerContainerConfiguration($loader);
 
         $loader->load(__DIR__ . '/Resources/ibexa.yaml');
+        $loader->load(__DIR__ . '/Resources/services.php');
 
         $loader->load(static function (ContainerBuilder $container): void {
             self::configureIbexaBundles($container);
