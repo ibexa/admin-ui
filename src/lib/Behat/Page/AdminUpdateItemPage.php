@@ -14,6 +14,7 @@ use Ibexa\Behat\Browser\Element\Action\MouseOverAndClick;
 use Ibexa\Behat\Browser\Element\Criterion\ChildElementTextCriterion;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Element\ElementInterface;
+use Ibexa\Behat\Browser\Exception\TimeoutException;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Locator\XPathLocator;
 use Ibexa\Behat\Browser\Page\Page;
@@ -84,11 +85,20 @@ class AdminUpdateItemPage extends Page
 
         // The click is retried, because the button can be temporarily obscured
         // by elements which are still being repositioned after the last interaction.
-        $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($button): bool {
-            $button->find(new VisibleCSSLocator('label', 'span'))->execute(new MouseOverAndClick());
+        try {
+            $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($button): bool {
+                $button->find(new VisibleCSSLocator('label', 'span'))->execute(new MouseOverAndClick());
 
-            return true;
-        }, sprintf('Button "%s" could not be clicked.', $label));
+                return true;
+            }, sprintf('Button "%s" could not be clicked.', $label));
+        } catch (TimeoutException $exception) {
+            $messages = [$exception->getMessage()];
+            for ($cause = $exception->getPrevious(); $cause !== null; $cause = $cause->getPrevious()) {
+                $messages[] = sprintf('Caused by %s: %s', get_class($cause), $cause->getMessage());
+            }
+
+            throw new TimeoutException(implode(' ', $messages), 0, $exception);
+        }
     }
 
     public function verifyIsLoaded(): void
