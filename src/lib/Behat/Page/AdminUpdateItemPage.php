@@ -65,6 +65,10 @@ class AdminUpdateItemPage extends Page
         $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($field, $fieldType, $value): bool {
             $field->setValue($value);
 
+            if ($fieldType === 'radio') {
+                return $field->getValue() === $field->getAttribute('value');
+            }
+
             return $fieldType !== 'text' || $value === $field->getValue();
         }, sprintf('Failed to set correct value in input field. Expected: %s. Actual: %s', $value, $field->getValue()));
     }
