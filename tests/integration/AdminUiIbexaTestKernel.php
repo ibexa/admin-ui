@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Integration\AdminUi;
 use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
 use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
 use Hautelook\TemplatedUriBundle\HautelookTemplatedUriBundle;
+use Ibexa\AdminUi\Form\Factory\FormFactory;
 use Ibexa\AdminUi\Util\ContentTypeFieldsExtractorInterface;
 use Ibexa\Bundle\AdminUi\IbexaAdminUiBundle;
 use Ibexa\Bundle\ContentForms\IbexaContentFormsBundle;
@@ -35,6 +36,8 @@ use Swift_Mailer;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 
@@ -84,11 +87,17 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeFieldsByExpressionServiceInterface::class;
 
         yield Provider::class;
+
+        yield FormFactory::class;
     }
 
     protected static function getExposedServicesById(): iterable
     {
         yield from parent::getExposedServicesById();
+
+        yield 'event_dispatcher' => EventDispatcherInterface::class;
+
+        yield 'form.factory' => FormFactoryInterface::class;
     }
 
     public function registerContainerConfiguration(LoaderInterface $loader): void
