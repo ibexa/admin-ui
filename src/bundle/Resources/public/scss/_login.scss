@@ -117,8 +117,10 @@
     }
 
     &__actions-headline {
+        font-family: $ibexa-font-family-headings;
         font-size: $text-font-size-3xl;
-        line-height: 1.2;
+        font-weight: $headings-font-weight;
+        line-height: $headings-line-height;
         margin-bottom: calculateRem(4px);
         color: $ibexa-color-black;
     }
