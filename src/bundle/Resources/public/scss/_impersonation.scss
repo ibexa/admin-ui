@@ -1,0 +1,21 @@
+@use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
+@use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
+
+.ibexa-impersonation-banner {
+    position: fixed;
+    bottom: calculateRem(16px);
+    left: 50%;
+    z-index: $ibexa-backdrop-zindex - 1;
+    max-width: min(#{calculateRem(512px)}, calc(100vw - #{calculateRem(32px)}));
+    transform: translateX(-50%);
+    box-shadow: $ibexa-container-box-shadow;
+}
+
+.ibexa-impersonation-profile-block {
+    margin-bottom: calculateRem(24px);
+
+    &__header {
+        font-size: calculateRem(22px);
+        margin-bottom: calculateRem(16px);
+    }
+}

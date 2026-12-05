@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:jms="urn:jms:translation" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="not.available">
+    <header>
+      <tool tool-id="JMSTranslationBundle" tool-name="JMSTranslationBundle" tool-version="1.1.0-DEV"/>
+      <note>The source node in most cases contains the sample message as written by the developer. If it looks like a dot-delimitted string such as "form.label.firstname", then the developer has not provided a default message.</note>
+    </header>
+    <body>
+      <trans-unit id="a17e02acb3699b52491adef8a11e97868224afad" resname="impersonation.banner.description">
+        <source>Everything you do is done as this user and recorded as impersonated by %impersonator%.</source>
+        <target state="new">Everything you do is done as this user and recorded as impersonated by %impersonator%.</target>
+        <note>key: impersonation.banner.description</note>
+      </trans-unit>
+      <trans-unit id="7063c402f855f62be1bf502ef68bdca2a0a8698c" resname="impersonation.banner.exit">
+        <source>Exit impersonation</source>
+        <target state="new">Exit impersonation</target>
+        <note>key: impersonation.banner.exit</note>
+      </trans-unit>
+      <trans-unit id="19b7066a8217f97ac55b2bb6b5653cad5dcecd5f" resname="impersonation.banner.title">
+        <source>You are impersonating %user% (%login%)</source>
+        <target state="new">You are impersonating %user% (%login%)</target>
+        <note>key: impersonation.banner.title</note>
+      </trans-unit>
+      <trans-unit id="b51cda387be5000c420691dad1fb467cc5e99835" resname="impersonation.user_profile.description">
+        <source>See the back office as %user% sees it, with their permissions. What you do meanwhile is recorded as impersonated by you.</source>
+        <target state="new">See the back office as %user% sees it, with their permissions. What you do meanwhile is recorded as impersonated by you.</target>
+        <note>key: impersonation.user_profile.description</note>
+      </trans-unit>
+      <trans-unit id="262939b0ddf046c276b35c4258878ba3d363291f" resname="impersonation.user_profile.impersonate">
+        <source>Impersonate</source>
+        <target state="new">Impersonate</target>
+        <note>key: impersonation.user_profile.impersonate</note>
+      </trans-unit>
+      <trans-unit id="16849d67ddeba9900c58c48645e48f054f42f406" resname="impersonation.user_profile.title">
+        <source>Impersonation</source>
+        <target state="new">Impersonation</target>
+        <note>key: impersonation.user_profile.title</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
