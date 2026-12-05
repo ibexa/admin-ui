@@ -1,0 +1,22 @@
+{% trans_default_domain 'ibexa_impersonation' %}
+
+{% set impersonate_label = 'impersonation.user_profile.impersonate'|trans|desc('Impersonate') %}
+
+<section class="ibexa-impersonation-profile-block">
+    <h2 class="ibexa-impersonation-profile-block__header">
+        {{ 'impersonation.user_profile.title'|trans|desc('Impersonation') }}
+    </h2>
+    <p class="ibexa-impersonation-profile-block__description">
+        {{ 'impersonation.user_profile.description'|trans({
+            '%user%': ibexa_content_name(user),
+        })|desc('See the back office as %user% sees it, with their permissions. What you do meanwhile is recorded as impersonated by you.') }}
+    </p>
+    <twig:ibexa:link
+        href="{{ impersonation_path }}"
+        type="secondary"
+        size="small"
+        icon="incognito"
+    >
+        {{ impersonate_label }}
+    </twig:ibexa:link>
+</section>
