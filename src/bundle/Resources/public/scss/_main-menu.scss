@@ -45,7 +45,7 @@
         flex-direction: column;
         width: calculateRem(264px);
         background-color: $ibexa-color-black;
-        border-top: calculateRem(1px) solid $color-neutral-210;
+        box-shadow: inset 0 calculateRem(1px) 0 $color-neutral-210;
         overflow-y: hidden;
         overflow-x: hidden;
         transition: width $ibexa-admin-transition-duration $ibexa-admin-transition;
