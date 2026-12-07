@@ -142,7 +142,7 @@ final class DropdownItemsMapper
         array $parameters
     ): string {
         if ($label instanceof TranslatableInterface) {
-            return $label->trans($this->translator);
+            return $label->trans(/** @Ignore */ $this->translator);
         }
 
         if ($label === false || $label === null) {
@@ -162,7 +162,7 @@ final class DropdownItemsMapper
             return $text;
         }
 
-        return $this->translator->trans($text, $parameters, $this->translationDomain);
+        return $this->translator->trans(/** @Ignore */ $text, $parameters, $this->translationDomain);
     }
 
     private function has(

@@ -60,7 +60,7 @@ final readonly class NotificationCountInterval implements ValueDefinitionInterfa
 
     public function getDisplayValue(string $storageValue): string
     {
-        return $this->createLabel($this->resolveInterval($storageValue))->trans($this->translator);
+        return $this->createLabel($this->resolveInterval($storageValue))->trans(/** @Ignore */ $this->translator);
     }
 
     public function getDefaultValue(): string
