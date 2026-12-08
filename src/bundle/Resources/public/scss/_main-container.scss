@@ -3,11 +3,14 @@
 
 .ibexa-main-container {
     $edit-container-padding: calculateRem(16px);
+    $main-header-height: calculateRem(64px);
+
+    --ids-dropdown-viewport-inset-top: #{$main-header-height};
 
     display: flex;
     flex-wrap: nowrap;
     overflow: hidden;
-    height: calc(100vh - #{calculateRem(64px)});
+    height: calc(100vh - $main-header-height);
 
     &__content-column {
         display: flex;
@@ -28,6 +31,8 @@
     }
 
     &--edit-container {
+        --ids-dropdown-viewport-inset-top: #{$edit-container-padding};
+
         height: 100vh;
         padding: $edit-container-padding;
         background-color: $ibexa-color-dark;
@@ -57,8 +62,14 @@
             }
         }
 
+        .ids-dropdown__items-container {
+            z-index: 1060;
+        }
+
         &.ibexa-main-container {
             &--no-border {
+                --ids-dropdown-viewport-inset-top: 0;
+
                 padding: 0;
 
                 .ibexa-main-container {
