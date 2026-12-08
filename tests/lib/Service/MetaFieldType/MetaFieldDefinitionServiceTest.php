@@ -90,10 +90,7 @@ final class MetaFieldDefinitionServiceTest extends TestCase
                 ])
             );
 
-        $this->metaFieldDefinitionService = $this->createMetaFieldDefinitionService(
-            $this->configResolver,
-            $this->languageService
-        );
+        $this->metaFieldDefinitionService = $this->createMetaFieldDefinitionService($this->languageService);
     }
 
     #[DataProvider('provideFieldGroupsForExistenceCheck')]
@@ -323,14 +320,12 @@ final class MetaFieldDefinitionServiceTest extends TestCase
                 )
             );
 
-        $this->createMetaFieldDefinitionService($this->configResolver, $languageService)
+        $this->createMetaFieldDefinitionService($languageService)
             ->addMetaFieldDefinitions($contentType);
     }
 
-    private function createMetaFieldDefinitionService(
-        ConfigResolverInterface $configResolver,
-        LanguageService $languageService
-    ): MetaFieldDefinitionService {
+    private function createMetaFieldDefinitionService(LanguageService $languageService): MetaFieldDefinitionService
+    {
         $localeConverter = self::createStub(LocaleConverterInterface::class);
         $localeConverter->method('convertToPOSIX')->willReturn('en_GB');
 
@@ -338,7 +333,7 @@ final class MetaFieldDefinitionServiceTest extends TestCase
         $translator->method('trans')->willReturn('Label');
 
         return new MetaFieldDefinitionService(
-            $configResolver,
+            $this->configResolver,
             $this->contentTypeFieldTypesResolver,
             $this->contentTypeService,
             $this->fieldTypeService,
