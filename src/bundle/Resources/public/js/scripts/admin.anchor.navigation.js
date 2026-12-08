@@ -92,7 +92,10 @@
                     return top + height >= headerContainer?.offsetHeight + headerBottomContainerHeight + SECTION_ADJUST_MARGIN_TOP;
                 });
 
-                if (!firstVisibleSection) {
+                const isScrolledToBottom =
+                    formContainerNode.scrollTop + formContainerNode.clientHeight >= formContainerNode.scrollHeight - 1;
+
+                if (!firstVisibleSection || isScrolledToBottom) {
                     firstVisibleSection = visibleSections.at(-1);
                 }
 
