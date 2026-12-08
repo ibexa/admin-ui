@@ -1,6 +1,6 @@
 import { UserInvitationModal } from './user.invitation.modal';
 
-(function (global, doc) {
+(function (global, doc, ibexa) {
     const modal = doc.querySelector('.ibexa-user-group-invitation');
 
     if (!modal) {
@@ -23,7 +23,7 @@ import { UserInvitationModal } from './user.invitation.modal';
 
             const emailInput = entry.querySelector('.ibexa-user-group-invitation__entry-email');
 
-            emailInput.value = null;
+            ibexa.helpers.objectInstances.getInstance(emailInput.closest('.ids-input-text')).changeValue('');
         }
 
         isEntryEmpty(entry) {
@@ -36,10 +36,10 @@ import { UserInvitationModal } from './user.invitation.modal';
             const addEntryData = super.addEntry(isFileRelated, invitationData);
             const { insertedEntry } = addEntryData;
 
-            const email = invitationData?.email ?? null;
+            const email = invitationData?.email ?? '';
             const emailInput = insertedEntry.querySelector('.ibexa-user-group-invitation__entry-email');
 
-            emailInput.value = email;
+            ibexa.helpers.objectInstances.getInstance(emailInput.closest('.ids-input-text')).changeValue(email);
 
             return addEntryData;
         }
