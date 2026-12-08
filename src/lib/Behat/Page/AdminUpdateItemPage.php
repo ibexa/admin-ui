@@ -62,15 +62,19 @@ class AdminUpdateItemPage extends Page
         $field = $this->getField($fieldName);
         $fieldType = $field->getAttribute('type');
 
-        $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($field, $fieldType, $value): bool {
+        $actual = null;
+        $this->waitUntilWithCause(static function () use ($field, $fieldType, $value, &$actual): bool {
             $field->setValue($value);
+            $actual = $field->getValue();
 
             if ($fieldType === 'radio') {
-                return $field->getValue() === $field->getAttribute('value');
+                return $actual === $field->getAttribute('value');
             }
 
-            return $fieldType !== 'text' || $value === $field->getValue();
-        }, sprintf('Failed to set correct value in input field. Expected: %s. Actual: %s', $value, $field->getValue()));
+            return $fieldType !== 'text' || $value === $actual;
+        }, static function () use ($fieldName, $value, &$actual): string {
+            return sprintf('Failed to set correct value in input field "%s". Expected: %s. Actual: %s', $fieldName, $value, var_export($actual, true));
+        });
     }
 
     public function pressEnterInField(string $fieldName): void
@@ -89,14 +93,23 @@ class AdminUpdateItemPage extends Page
 
         // The click is retried, because the button can be temporarily obscured
         // by elements which are still being repositioned after the last interaction.
-        try {
-            $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($button): bool {
-                $button->find(new VisibleCSSLocator('label', 'span'))->execute(new MouseOverAndClick());
+        $this->waitUntilWithCause(static function () use ($button): bool {
+            $button->find(new VisibleCSSLocator('label', 'span'))->execute(new MouseOverAndClick());
 
-                return true;
-            }, sprintf('Button "%s" could not be clicked.', $label));
+            return true;
+        }, static function () use ($label): string {
+            return sprintf('Button "%s" could not be clicked.', $label);
+        });
+    }
+
+    private function waitUntilWithCause(
+        callable $callback,
+        callable $errorMessage
+    ): void {
+        try {
+            $this->getHTMLPage()->setTimeout(3)->waitUntil($callback, 'timeout');
         } catch (TimeoutException $exception) {
-            $messages = [$exception->getMessage()];
+            $messages = [$errorMessage()];
             for ($cause = $exception->getPrevious(); $cause !== null; $cause = $cause->getPrevious()) {
                 $messages[] = sprintf('Caused by %s: %s', get_class($cause), $cause->getMessage());
             }
