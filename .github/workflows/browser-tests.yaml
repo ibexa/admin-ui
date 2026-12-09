@@ -7,53 +7,25 @@ on:
     pull_request: ~
 
 jobs:
-    admin-ui-oss:
-        name: "AdminUI-OSS"
-        uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
-        with:
-            project-edition: 'oss'
-            test-suite: '--profile=browser --suite=admin-ui-full --tags=@IbexaOSS'
-            test-setup-phase-1: '--profile=setup --suite=personas --mode=standard'
-            test-setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
-            job-count: 2
-            timeout: 40
-            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
-            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
+    admin-ui-cohesivo:
+        name: "AdminUI-Cohesivo"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
         secrets: inherit
-    admin-ui-headless:
-        name: "AdminUI-Headless"
-        uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
-            project-edition: 'headless'
-            test-suite: '--profile=browser --suite=admin-ui-full --tags=@IbexaHeadless'
-            test-setup-phase-1: '--profile=setup --suite=personas --mode=standard'
-            test-setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
-            job-count: 2
-            timeout: 40
-            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
-            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
-        secrets: inherit
-    admin-ui-experience-commerce:
-        name: "AdminUI-Experience/Commerce"
-        uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
-        with:
-            project-edition: 'experience'
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            setup-phase-1: '--profile=setup --suite=personas --mode=standard'
+            setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
             test-suite: '--profile=browser --suite=admin-ui-full --tags=@IbexaExperience,@IbexaCommerce'
-            test-setup-phase-1: '--profile=setup --suite=personas --mode=standard'
-            test-setup-phase-2: '--profile=setup --suite=content-translation --mode=standard'
             job-count: 2
-            timeout: 40
-            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
-            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
-        secrets: inherit
     page-builder:
         name: "Basic Page Builder tests"
-        uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
-        with:
-            project-edition: 'experience'
-            test-suite:  '--profile=browser --suite=personas'
-            test-setup-phase-1: '--profile=setup --suite=personas --tags=@setup --mode=standard'
-            timeout: 40
-            setup-jobs-runner: 'blacksmith-2vcpu-ubuntu-2604'
-            browser-tests-runner: 'blacksmith-4vcpu-ubuntu-2604'
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
         secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            setup-phase-1: '--profile=setup --suite=personas --tags=@setup --mode=standard'
+            test-suite: '--profile=browser --suite=personas'
