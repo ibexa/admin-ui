@@ -179,6 +179,7 @@ class RolePage extends Page
     {
         $this->goToTab('Assignment');
 
+        /** @var array<int, array<string, string>> $actualAssignments */
         $actualAssignments = $this->assignments->getColumnValues(['User/Group', 'Limitation']);
 
         foreach ($expectedAssignments as $expectedAssignment) {
