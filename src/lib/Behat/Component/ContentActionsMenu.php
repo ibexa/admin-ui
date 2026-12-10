@@ -49,7 +49,7 @@ class ContentActionsMenu extends Component
             $this->getHTMLPage()
                 ->findAll($this->getLocator('expandedMenuButton'))
                 ->getByCriterion(new ElementTextCriterion($buttonName))->click();
-        } catch (ElementClickInterceptedException | ElementNotFoundException $exception) {
+        } catch (ElementClickInterceptedException | ElementNotFoundException | TimeoutException $exception) {
             try {
                 $this->getHTMLPage()
                     ->setTimeout(5)
