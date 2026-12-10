@@ -12,7 +12,6 @@ use Ibexa\AdminUi\ContentType\MainLanguageResolver;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -57,12 +56,6 @@ final class MainLanguageResolverTest extends TestCase
             ['pol-PL', 'ger-DE'],
             'ger-DE',
         ];
-
-        yield 'no configured languages falls back to the default language' => [
-            [],
-            ['eng-GB'],
-            'eng-GB',
-        ];
     }
 
     public function testResolveThrowsWhenNoConfiguredLanguageExists(): void
@@ -83,13 +76,8 @@ final class MainLanguageResolverTest extends TestCase
         array $configuredLanguageCodes,
         array $existingLanguageCodes
     ): MainLanguageResolver {
-        $configResolver = self::createStub(ConfigResolverInterface::class);
-        $configResolver->method('getParameter')->willReturnMap([
-            ['languages', null, null, $configuredLanguageCodes],
-        ]);
-
         $languageService = self::createStub(LanguageService::class);
-        $languageService->method('getDefaultLanguageCode')->willReturn('eng-GB');
+        $languageService->method('getConfiguredLanguageCodes')->willReturn($configuredLanguageCodes);
         $languageService->method('loadLanguageListByCode')->willReturnCallback(
             static function (array $languageCodes) use ($existingLanguageCodes): array {
                 $languages = [];
@@ -101,6 +89,6 @@ final class MainLanguageResolverTest extends TestCase
             }
         );
 
-        return new MainLanguageResolver($configResolver, $languageService);
+        return new MainLanguageResolver($languageService);
     }
 }
