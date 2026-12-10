@@ -11340,12 +11340,6 @@ parameters:
 			path: src/lib/Pagination/Pagerfanta/BookmarkAdapter.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Pagination\\Pagerfanta\\BookmarkAdapter\:\:getSlice\(\) return type has no value type specified in iterable type array\|Traversable\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Pagination/Pagerfanta/BookmarkAdapter.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Pagination\\Pagerfanta\\ContentDraftAdapter\:\:getSlice\(\) never returns Traversable so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
@@ -11364,12 +11358,6 @@ parameters:
 			path: src/lib/Pagination/Pagerfanta/ContentDraftAdapter.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Pagination\\Pagerfanta\\ContentDraftAdapter\:\:getSlice\(\) return type has no value type specified in iterable type array\|Traversable\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Pagination/Pagerfanta/ContentDraftAdapter.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Pagination\\Pagerfanta\\ReverseRelationAdapter\:\:getSlice\(\) never returns Traversable so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
@@ -11383,12 +11371,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Pagination\\Pagerfanta\\ReverseRelationAdapter\:\:getSlice\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Pagination/Pagerfanta/ReverseRelationAdapter.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\Pagination\\Pagerfanta\\ReverseRelationAdapter\:\:getSlice\(\) return type has no value type specified in iterable type array\|Traversable\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Pagination/Pagerfanta/ReverseRelationAdapter.php
