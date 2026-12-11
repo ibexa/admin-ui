@@ -45,7 +45,7 @@ final class ContentActionsMenu extends Component
 
         try {
             $this->clickButtonInMoreMenu($buttonName);
-        } catch (ElementClickInterceptedException | ElementNotFoundException $exception) {
+        } catch (ElementClickInterceptedException | ElementNotFoundException | TimeoutException $exception) {
             try {
                 $this->getHTMLPage()
                     ->setTimeout(5)
