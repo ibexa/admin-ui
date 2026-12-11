@@ -8,10 +8,14 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\Behat\Component;
 
+use Facebook\WebDriver\Exception\ElementClickInterceptedException;
 use Ibexa\Behat\Browser\Component\Component;
 use Ibexa\Behat\Browser\Element\Action\MouseOverAndClick;
+use Ibexa\Behat\Browser\Element\Condition\ElementHasTextCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Element\ElementCollectionInterface;
+use Ibexa\Behat\Browser\Exception\ElementNotFoundException;
+use Ibexa\Behat\Browser\Exception\TimeoutException;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 
 final class ContentActionsMenu extends Component
@@ -39,9 +43,28 @@ final class ContentActionsMenu extends Component
             return;
         }
 
+        try {
+            $this->clickButtonInMoreMenu($buttonName);
+        } catch (ElementClickInterceptedException | ElementNotFoundException $exception) {
+            try {
+                $this->getHTMLPage()
+                    ->setTimeout(5)
+                    ->waitUntilCondition(
+                        new ElementHasTextCondition($this->getHTMLPage(), $this->getLocator('menuButton'), $buttonName)
+                    );
+            } catch (TimeoutException $timeoutException) {
+                throw $exception;
+            }
+
+            $this->getStandaloneButtons($buttonName)->single()->execute(new MouseOverAndClick());
+        }
+    }
+
+    private function clickButtonInMoreMenu(string $buttonName): void
+    {
         $moreButtons = $this->getHTMLPage()->findAll($this->getLocator('moreButton'));
         if (!$moreButtons->any()) {
-            throw new \RuntimeException(sprintf('Standalone action button "%s" was not found.', $buttonName));
+            throw new ElementNotFoundException(sprintf('Standalone action button "%s" was not found.', $buttonName));
         }
 
         $moreButtons->single()->click();

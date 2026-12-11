@@ -85,6 +85,7 @@ class ContentTypeUpdatePage extends AdminUpdateItemPage
             new VisibleCSSLocator('selectLaunchEditorMode', '.form-check .ids-input--radio'),
             new VisibleCSSLocator('fieldDefinitionOpenContainer', '.ibexa-collapse__body.show .ibexa-content-type-edit__field-definition-content'),
             new VisibleCSSLocator('selectBlocksDropdown', '.ibexa-page-select-items__toggler'),
+            new VisibleCSSLocator('blocksExpandedList', '.ibexa-page-select-items__group-list--blocks.show'),
             new VisibleCSSLocator('fieldDefinitionSearch', '.ibexa-available-field-types__sidebar-filter'),
             new VisibleCSSLocator('transition', 'div'),
             new VisibleCSSLocator('openContainerInField', '.ibexa-content-type-edit__field-definition-content'),
@@ -161,6 +162,11 @@ class ContentTypeUpdatePage extends AdminUpdateItemPage
             );
         $this->getHTMLPage()
             ->findAll($dropdownLocator)->getByCriterion(new ElementTextCriterion('Select blocks'))->click();
+        $this->getHTMLPage()
+            ->setTimeout(5)
+            ->waitUntilCondition(
+                new ElementExistsCondition($this->getHTMLPage(), $this->getLocator('blocksExpandedList'))
+            );
         $this->getHTMLPage()
             ->findAll($dropdownLocator)->getByCriterion(new ElementTextCriterion('Content'))->click();
     }
