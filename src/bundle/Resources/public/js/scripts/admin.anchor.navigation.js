@@ -86,6 +86,8 @@
         if (formContainerNode && allSections.length) {
             formContainerNode.addEventListener('scroll', () => {
                 const visibleSections = getVisibleSections();
+                const isScrolledToBottom =
+                    formContainerNode.scrollTop + formContainerNode.clientHeight >= formContainerNode.scrollHeight - 1;
                 let firstVisibleSection = visibleSections.find((section) => {
                     const { top, height } = section.getBoundingClientRect();
                     const headerBottomContainerHeight = header.offsetHeight - headerContainer?.offsetHeight;
@@ -100,7 +102,7 @@
                     );
                 });
 
-                if (!firstVisibleSection) {
+                if (!firstVisibleSection || isScrolledToBottom) {
                     firstVisibleSection = visibleSections.at(-1);
                 }
 

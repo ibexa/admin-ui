@@ -8,9 +8,13 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\Behat\Component;
 
+use Facebook\WebDriver\Exception\ElementClickInterceptedException;
 use Ibexa\Behat\Browser\Component\Component;
 use Ibexa\Behat\Browser\Element\Action\MouseOverAndClick;
+use Ibexa\Behat\Browser\Element\Condition\ElementHasTextCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
+use Ibexa\Behat\Browser\Exception\ElementNotFoundException;
+use Ibexa\Behat\Browser\Exception\TimeoutException;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 
 final class ContentActionsMenu extends Component
@@ -40,10 +44,28 @@ final class ContentActionsMenu extends Component
             return;
         }
 
-        $this->getHTMLPage()->find($this->getLocator('moreButton'))->click();
-        $this->getHTMLPage()
-            ->findAll($this->getLocator('expandedMenuButton'))
-            ->getByCriterion(new ElementTextCriterion($buttonName))->click();
+        try {
+            $this->getHTMLPage()->find($this->getLocator('moreButton'))->click();
+            $this->getHTMLPage()
+                ->findAll($this->getLocator('expandedMenuButton'))
+                ->getByCriterion(new ElementTextCriterion($buttonName))->click();
+        } catch (ElementClickInterceptedException | ElementNotFoundException | TimeoutException $exception) {
+            try {
+                $this->getHTMLPage()
+                    ->setTimeout(5)
+                    ->waitUntilCondition(
+                        new ElementHasTextCondition($this->getHTMLPage(), $this->getLocator('menuButton'), $buttonName)
+                    );
+            } catch (TimeoutException $timeoutException) {
+                throw $exception;
+            }
+
+            $this->getHTMLPage()
+                ->findAll($this->getLocator('menuButton'))
+                ->filterBy(new ElementTextCriterion($buttonName))
+                ->single()
+                ->execute(new MouseOverAndClick());
+        }
     }
 
     private function clickButtonInGroup(
