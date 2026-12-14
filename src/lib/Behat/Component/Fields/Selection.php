@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\Behat\Component\Fields;
 
+use Ibexa\Behat\Browser\Element\Condition\ElementHasTextCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Locator\CSSLocatorBuilder;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
@@ -23,6 +24,9 @@ class Selection extends FieldTypeComponent
             ->build();
 
         $this->getHTMLPage()->find($fieldSelector)->click();
+        $this->getHTMLPage()
+            ->setTimeout(5)
+            ->waitUntilCondition(new ElementHasTextCondition($this->getHTMLPage(), $this->getLocator('selectOption'), $value));
         $this->getHTMLPage()->findAll($this->getLocator('selectOption'))->getByCriterion(new ElementTextCriterion($value))->click();
     }
 
