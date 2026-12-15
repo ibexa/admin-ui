@@ -20,6 +20,7 @@
         const adaptiveItems = new ibexa.core.AdaptiveItems({
             itemHiddenClass: 'ibexa-adaptive-filters__item--hidden',
             container: adaptiveItemsContainer,
+            selectorFocusableElement: toggleBtn,
             getActiveItem: () => null,
             prepareItemsBeforeAdapt: () => {
                 [...adaptiveItemsCollapsibleContentContainer.children].forEach((child) =>
