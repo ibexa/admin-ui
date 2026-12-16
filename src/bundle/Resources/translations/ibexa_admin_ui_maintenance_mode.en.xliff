@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:jms="urn:jms:translation" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="not.available">
+    <header>
+      <tool tool-id="JMSTranslationBundle" tool-name="JMSTranslationBundle" tool-version="1.1.0-DEV"/>
+      <note>The source node in most cases contains the sample message as written by the developer. If it looks like a dot-delimitted string such as "form.label.firstname", then the developer has not provided a default message.</note>
+    </header>
+    <body>
+      <trans-unit id="3fdfe26cbeda48ff4be811c0fd4fdf66823cb573" resname="maintenance_mode.banner.active">
+        <source>Maintenance mode is active on: %targets%</source>
+        <target state="new">Maintenance mode is active on: %targets%</target>
+        <note>key: maintenance_mode.banner.active</note>
+      </trans-unit>
+      <trans-unit id="67df4111fd18357838321cfc512af72fc852b02b" resname="maintenance_mode.banner.all_siteaccesses">
+        <source>all SiteAccesses</source>
+        <target state="new">all SiteAccesses</target>
+        <note>key: maintenance_mode.banner.all_siteaccesses</note>
+      </trans-unit>
+      <trans-unit id="59c5dc19628244b8b997ce95e3987cfe3a5f989f" resname="maintenance_mode.banner.scheduled">
+        <source>Maintenance mode is scheduled for: %targets%</source>
+        <target state="new">Maintenance mode is scheduled for: %targets%</target>
+        <note>key: maintenance_mode.banner.scheduled</note>
+      </trans-unit>
+      <trans-unit id="dfa64872705b50da4b5c4873482cdc8a6510d91f" resname="maintenance_mode.banner.window.from">
+        <source>(from %from%)</source>
+        <target state="new">(from %from%)</target>
+        <note>key: maintenance_mode.banner.window.from</note>
+      </trans-unit>
+      <trans-unit id="8f74db94baacbdae7b6cb5da756725b71e2c55aa" resname="maintenance_mode.banner.window.from_until">
+        <source>(from %from% until %until%)</source>
+        <target state="new">(from %from% until %until%)</target>
+        <note>key: maintenance_mode.banner.window.from_until</note>
+      </trans-unit>
+      <trans-unit id="c5eef637257a6f684b5e89e0c8e1a9671e2e4210" resname="maintenance_mode.banner.window.until">
+        <source>(until %until%)</source>
+        <target state="new">(until %until%)</target>
+        <note>key: maintenance_mode.banner.window.until</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

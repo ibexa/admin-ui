@@ -1,0 +1,40 @@
+{% trans_default_domain 'ibexa_admin_ui_maintenance_mode' %}
+
+{% set targets_label = targets is empty
+    ? 'maintenance_mode.banner.all_siteaccesses'|trans|desc('all SiteAccesses')
+    : targets|join(', ')
+%}
+
+{% if from is not null and until is not null %}
+    {% set time_window = 'maintenance_mode.banner.window.from_until'|trans({
+        '%from%': from|ibexa_full_datetime,
+        '%until%': until|ibexa_full_datetime,
+    })|desc('(from %from% until %until%)') %}
+{% elseif from is not null %}
+    {% set time_window = 'maintenance_mode.banner.window.from'|trans({
+        '%from%': from|ibexa_full_datetime,
+    })|desc('(from %from%)') %}
+{% elseif until is not null %}
+    {% set time_window = 'maintenance_mode.banner.window.until'|trans({
+        '%until%': until|ibexa_full_datetime,
+    })|desc('(until %until%)') %}
+{% else %}
+    {% set time_window = '' %}
+{% endif %}
+
+{% if state == 'scheduled' %}
+    {% set message = 'maintenance_mode.banner.scheduled'|trans({
+        '%targets%': targets_label,
+    })|desc('Maintenance mode is scheduled for: %targets%') %}
+{% else %}
+    {% set message = 'maintenance_mode.banner.active'|trans({
+        '%targets%': targets_label,
+    })|desc('Maintenance mode is active on: %targets%') %}
+{% endif %}
+
+{% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
+    type: 'warning',
+    size: 'small',
+    class: 'ibexa-maintenance-mode-banner',
+    title: (message ~ ' ' ~ time_window)|trim,
+} only %}
