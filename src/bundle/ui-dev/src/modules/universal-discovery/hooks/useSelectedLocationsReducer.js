@@ -10,6 +10,13 @@ const selectedLocationsReducer = (state, action) => {
             return state.filter((selectedItem) => selectedItem.location.id !== action.id);
         case 'ADD_SELECTED_LOCATIONS':
             return action.locations.reduce((selectedLocations, location) => [...selectedLocations, { location }], state);
+        case 'PRESELECT_LOCATIONS':
+            return [
+                ...state,
+                ...action.locations
+                    .filter((location) => !state.some((selectedItem) => selectedItem.location.id === location.id))
+                    .map((location) => ({ location })),
+            ];
         case 'CLEAR_SELECTED_LOCATIONS':
             return [];
         case 'REPLACE_SELECTED_LOCATIONS':

@@ -1,11 +1,17 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import PropTypes from 'prop-types';
 
 import { createCssClassNames } from '../../../common/helpers/css.class.names';
-import { SelectedLocationsContext } from '../../universal.discovery.module';
+import { SelectedLocationsContext, SelectionConfigContext } from '../../universal.discovery.module';
 
 const ToggleSelection = ({ multiple, location, isDisabled, isHidden }) => {
     const [selectedLocations, dispatchSelectedLocationsAction] = useContext(SelectedLocationsContext);
+    const { enqueuePreselection } = useContext(SelectionConfigContext);
+
+    useEffect(() => {
+        enqueuePreselection(location);
+    }, [location.id]);
+
     const isSelected = selectedLocations.some((selectedItem) => selectedItem.location.id === location.id);
     const className = createCssClassNames({
         'c-udw-toggle-selection ibexa-input': true,

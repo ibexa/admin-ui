@@ -238,6 +238,47 @@ const UniversalDiscoveryModule = (props) => {
         { parentLocationId: props.rootLocationId, subitems: [] },
     ]);
     const [selectedLocations, dispatchSelectedLocationsAction] = useSelectedLocationsReducer();
+    const preselectionQueueRef = useRef([]);
+    const preselectionCheckedIdsRef = useRef(new Set());
+    const preselectionTimeoutRef = useRef(null);
+    const flushPreselectionQueue = () => {
+        const queuedLocations = preselectionQueueRef.current;
+
+        preselectionQueueRef.current = [];
+
+        props.getPreselectedLocationsIds(queuedLocations.map(({ id }) => id)).then((preselectedLocationsIds) => {
+            const preselectedLocations = queuedLocations.filter(({ id }) => preselectedLocationsIds.includes(id));
+            const loadedLocations = preselectedLocations.filter(({ ContentInfo }) => ContentInfo);
+            const notLoadedLocationsIds = preselectedLocations.filter(({ ContentInfo }) => !ContentInfo).map(({ id }) => id);
+
+            if (loadedLocations.length) {
+                dispatchSelectedLocationsAction({ type: 'PRESELECT_LOCATIONS', locations: loadedLocations });
+            }
+
+            if (notLoadedLocationsIds.length) {
+                findLocationsById(
+                    {
+                        ...restInfo,
+                        noLanguageCode: true,
+                        useAlwaysAvailable: true,
+                        id: notLoadedLocationsIds.join(','),
+                        limit: notLoadedLocationsIds.length,
+                    },
+                    (locations) => dispatchSelectedLocationsAction({ type: 'PRESELECT_LOCATIONS', locations }),
+                );
+            }
+        });
+    };
+    const enqueuePreselection = useCallback((location) => {
+        if (!props.getPreselectedLocationsIds || preselectionCheckedIdsRef.current.has(location.id)) {
+            return;
+        }
+
+        preselectionCheckedIdsRef.current.add(location.id);
+        preselectionQueueRef.current.push(location);
+        clearTimeout(preselectionTimeoutRef.current);
+        preselectionTimeoutRef.current = setTimeout(flushPreselectionQueue, 50);
+    }, []);
     const { selectedItems, dispatchSelectedItemsAction } = useSelectedItemsReducer({
         isMultiple: props.multiple,
         multipleItemsLimit: props.multipleItemsLimit,
@@ -262,6 +303,7 @@ const UniversalDiscoveryModule = (props) => {
             initSelectedLocationsIds: props.selectedLocations,
             initSelectedItems: props.initSelectedItems,
             deselectAlertTitle: deselectAlertTitle,
+            enqueuePreselection,
         };
     }, []);
     const loadPermissions = () => {
@@ -381,6 +423,7 @@ const UniversalDiscoveryModule = (props) => {
         parseTooltips(document.querySelector('.c-udw-tab'));
 
         return () => {
+            clearTimeout(preselectionTimeoutRef.current);
             document.body.dispatchEvent(new CustomEvent('ibexa-udw-closed'));
             hideAllTooltips();
         };
@@ -714,6 +757,7 @@ UniversalDiscoveryModule.propTypes = {
         }),
     ).isRequired,
     selectedLocations: PropTypes.array,
+    getPreselectedLocationsIds: PropTypes.func,
     initSelectedItems: PropTypes.array,
     isInitLocationsDeselectionBlocked: PropTypes.bool,
     deselectAlertTitle: PropTypes.string,
@@ -741,6 +785,7 @@ UniversalDiscoveryModule.defaultProps = {
     activeSortOrder: 'ascending',
     activeView: 'finder',
     selectedLocations: [],
+    getPreselectedLocationsIds: null,
     initSelectedItems: [],
     isInitLocationsDeselectionBlocked: false,
     deselectAlertTitle: null,
