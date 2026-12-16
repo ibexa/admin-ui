@@ -10,12 +10,11 @@ namespace Ibexa\Tests\Integration\AdminUi\Component\Layout;
 
 use DateTimeImmutable;
 use Ibexa\AdminUi\Component\Layout\MaintenanceModeBannerComponent;
-use Ibexa\Bundle\Core\DependencyInjection\Configuration\ChainConfigResolver;
-use Ibexa\Contracts\Core\Test\IbexaKernelTestCase;
+use Ibexa\Contracts\Test\Core\IbexaKernelTestCase;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeFlag;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeServiceInterface;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeStatus;
-use Ibexa\Core\MVC\Symfony\Configuration\VersatileScopeInterface;
+use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Psr\Log\AbstractLogger;
 use RuntimeException;
 use Twig\Environment;
@@ -31,18 +30,12 @@ final class MaintenanceModeBannerComponentTest extends IbexaKernelTestCase
 
     protected function setUp(): void
     {
-        self::bootKernel();
+        $ibexaTestCore = $this->getIbexaTestCore();
 
-        // Resolves "@ibexadesign" to the admin design configured for the admin SiteAccess group.
-        $configResolver = self::getContainer()->get('ibexa.config.resolver');
-        self::assertInstanceOf(ChainConfigResolver::class, $configResolver);
-        foreach ($configResolver->getAllResolvers() as $resolver) {
-            if ($resolver instanceof VersatileScopeInterface) {
-                $resolver->setDefaultScope('admin');
-            }
-        }
+        // "@ibexadesign" resolves to the design of the current SiteAccess.
+        $ibexaTestCore->getServiceByClassName(SiteAccess::class)->name = 'admin';
 
-        $this->twig = self::getServiceByClassName(Environment::class);
+        $this->twig = $ibexaTestCore->getServiceByClassName(Environment::class);
     }
 
     /**
