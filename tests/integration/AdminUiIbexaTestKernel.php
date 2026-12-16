@@ -37,6 +37,7 @@ use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
+use Twig\Environment;
 
 /**
  * @internal
@@ -84,6 +85,8 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeFieldsByExpressionServiceInterface::class;
 
         yield Provider::class;
+
+        yield Environment::class;
     }
 
     protected static function getExposedServicesById(): iterable

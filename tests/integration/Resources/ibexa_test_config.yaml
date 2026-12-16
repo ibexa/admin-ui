@@ -5,5 +5,9 @@ ibexa:
             admin_group: [admin]
     system:
         default:
+            assets:
+                default_icon_set: ibexa
+                icon_sets:
+                    ibexa: /bundles/ibexaadminui/img/ibexa-icons.svg
             content_tree_module:
                 load_more_limit: 30
