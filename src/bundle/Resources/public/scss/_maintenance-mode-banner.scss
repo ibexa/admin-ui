@@ -8,17 +8,13 @@
     overflow: hidden;
     border-radius: 0;
 
-    .ibexa-alert {
-        &__content {
-            flex-wrap: nowrap;
-            min-width: 0;
-        }
-
-        &__title {
-            min-width: 0;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
+    &__message {
+        grid-area: content;
+        min-width: 0;
+        padding: calculateRem(4px);
+        overflow: hidden;
+        font-size: calculateRem(12px);
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 }

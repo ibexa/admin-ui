@@ -32,9 +32,15 @@
     })|desc('Maintenance mode is active on: %targets%') %}
 {% endif %}
 
-{% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
+{% set full_message = (message ~ ' ' ~ time_window)|trim %}
+
+{% embed '@ibexadesign/ui/component/alert/alert.html.twig' with {
     type: 'warning',
     size: 'small',
     class: 'ibexa-maintenance-mode-banner',
-    title: (message ~ ' ' ~ time_window)|trim,
+    full_message: full_message,
 } only %}
+    {% block content %}
+        <div class="ibexa-maintenance-mode-banner__message" title="{{ full_message }}">{{ full_message }}</div>
+    {% endblock %}
+{% endembed %}
