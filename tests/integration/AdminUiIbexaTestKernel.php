@@ -28,6 +28,7 @@ use Ibexa\Contracts\AdminUi\UniversalDiscovery\Provider;
 use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
 use Ibexa\Contracts\Test\Core\IbexaTestKernel;
+use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Rest\Server\Controller\JWT;
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
 use Sensio\Bundle\FrameworkExtraBundle\SensioFrameworkExtraBundle;
@@ -37,6 +38,7 @@ use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
+use Twig\Environment;
 
 /**
  * @internal
@@ -84,6 +86,10 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeFieldsByExpressionServiceInterface::class;
 
         yield Provider::class;
+
+        yield SiteAccess::class;
+
+        yield Environment::class;
     }
 
     protected static function getExposedServicesById(): iterable
