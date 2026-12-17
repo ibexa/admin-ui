@@ -30,6 +30,7 @@
 {% block header %}
     {% include '@ibexadesign/ui/edit_header.html.twig' with {
         action_name: 'creating'|trans|desc('Creating'),
+        content_type_name: content_type.name,
         title: 'new_content_item'|trans({'%contentType%': content_type.name})|desc('New %contentType%'),
         subtitle: 'editing_details_subtitle'|trans({ '%location%': parent_location.contentInfo.name })|desc('under %location%'),
         icon_name: content_type.identifier,

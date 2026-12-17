@@ -89,6 +89,7 @@
         }
 
         .ibexa-icon {
+            flex-shrink: 0;
             margin-right: calculateRem(8px);
             fill: $ibexa-color-dark-400;
         }
@@ -97,11 +98,16 @@
     &__info-bar-action-type {
         display: flex;
         align-items: center;
+        min-width: 0;
     }
 
     &__action-name {
+        min-width: 0;
         color: $ibexa-color-dark-400;
         margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
     &__meta {
