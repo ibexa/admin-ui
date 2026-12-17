@@ -1,4 +1,4 @@
-(function (global, doc, ibexa) {
+(function (global, doc, ibexa, Translator) {
     const SELECTOR_VISIBILITY_CHECKBOXES = '#ibexa-tab-location-view-locations .ibexa-content-locations__visibility-checkbox';
     const SELECTOR_VISIBILITY_FORM = 'form[name="location_update_visibility_data"]';
     const form = doc.querySelector(SELECTOR_VISIBILITY_FORM);
@@ -13,20 +13,32 @@
 
         toggleLabel.classList.toggle('ibexa-content-locations__visibility-toggler-label--hidden');
     };
-    const handleUpdateError = ibexa.helpers.notification.showErrorNotification;
+    const handleUpdateError = ({ target }, error) => {
+        target.checked = !target.checked;
+        target.closest('.ibexa-toggle').classList.toggle('ibexa-toggle--is-checked', target.checked);
+        ibexa.helpers.notification.showErrorNotification(error);
+    };
     const handleUpdateSuccess = (event, { message }) => {
         onVisibilityUpdated(event);
         ibexa.helpers.notification.showSuccessNotification(message);
         refreshContentTree();
     };
-    const handleUpdateResponse = (response) => {
-        if (response.status !== 200) {
-            throw new Error(response.statusText);
+    const handleUpdateResponse = async (response) => {
+        const responseData = await response.json().catch(() => null);
+
+        if (response.status !== 200 || !responseData) {
+            const defaultErrorMessage = Translator.trans(
+                /*@Desc("Something went wrong. Try to refresh the page or contact your administrator.")*/ 'error.request.default_msg',
+            );
+
+            throw new Error(responseData?.errors?.join(' ') || defaultErrorMessage);
         }
 
-        return response.json();
+        return responseData;
     };
     const updateVisibility = (event) => {
+        const toggler = event.target.closest('.ibexa-toggle');
+
         form.querySelector('#location_update_visibility_data_location').value = event.target.value;
         form.querySelector('#location_update_visibility_data_hidden').checked = !event.target.checked;
 
@@ -37,10 +49,18 @@
             credentials: 'same-origin',
         });
 
-        fetch(request).then(handleUpdateResponse).then(handleUpdateSuccess.bind(null, event)).catch(handleUpdateError);
+        toggler.classList.add('ibexa-toggle--is-disabled');
+
+        fetch(request)
+            .then(handleUpdateResponse)
+            .then(handleUpdateSuccess.bind(null, event))
+            .finally(() => {
+                toggler.classList.remove('ibexa-toggle--is-disabled');
+            })
+            .catch(handleUpdateError.bind(null, event));
     };
 
     visibilityCheckboxes.forEach((checkbox) => {
         checkbox.addEventListener('change', updateVisibility, false);
     });
-})(window, window.document, window.ibexa);
+})(window, window.document, window.ibexa, window.Translator);
