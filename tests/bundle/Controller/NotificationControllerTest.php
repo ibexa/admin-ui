@@ -37,7 +37,7 @@ final class NotificationControllerTest extends TestCase
     /** @var NotificationService&MockObject */
     private MockObject $notificationService;
 
-    /** @var FormInterface&Stub */
+    /** @var FormInterface<SearchQueryData|null>&Stub */
     private Stub $searchForm;
 
     private NotificationController $controller;
