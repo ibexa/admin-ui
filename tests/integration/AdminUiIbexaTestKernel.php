@@ -8,10 +8,12 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\AdminUi;
 
+use BabDev\PagerfantaBundle\BabDevPagerfantaBundle;
 use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
 use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
 use Hautelook\TemplatedUriBundle\HautelookTemplatedUriBundle;
 use Ibexa\AdminUi\Util\ContentTypeFieldsExtractorInterface;
+use Ibexa\Bundle\AdminUi\Controller\NotificationController;
 use Ibexa\Bundle\AdminUi\IbexaAdminUiBundle;
 use Ibexa\Bundle\ContentForms\IbexaContentFormsBundle;
 use Ibexa\Bundle\DesignEngine\IbexaDesignEngineBundle;
@@ -27,6 +29,7 @@ use Ibexa\Contracts\AdminUi\ContentType\ContentTypeFieldsByExpressionServiceInte
 use Ibexa\Contracts\AdminUi\UniversalDiscovery\Provider;
 use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
+use Ibexa\Contracts\Core\Repository\NotificationService;
 use Ibexa\Contracts\Test\Core\IbexaTestKernel;
 use Ibexa\Rest\Server\Controller\JWT;
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
@@ -35,9 +38,12 @@ use Swift_Mailer;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
+use Twig\Environment;
 
 /**
  * @internal
@@ -56,6 +62,7 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
 
         yield new HautelookTemplatedUriBundle();
         yield new KnpMenuBundle();
+        yield new BabDevPagerfantaBundle();
         yield new WebpackEncoreBundle();
         yield new SensioFrameworkExtraBundle();
         yield new DAMADoctrineTestBundle();
@@ -87,6 +94,16 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield Provider::class;
 
         yield FormFactoryInterface::class;
+
+        yield NotificationService::class;
+
+        yield NotificationController::class;
+
+        yield TokenStorageInterface::class;
+
+        yield EventDispatcherInterface::class;
+
+        yield Environment::class;
     }
 
     protected static function getExposedServicesById(): iterable

@@ -12,15 +12,18 @@ use Ibexa\Bundle\AdminUi\Controller\NotificationController;
 use Ibexa\Contracts\Core\Repository\NotificationService;
 use Ibexa\Contracts\Core\Repository\Values\Notification\Query\Criterion\Status;
 use Ibexa\Contracts\Core\Repository\Values\Notification\Query\NotificationQuery;
-use Ibexa\Contracts\Core\Test\IbexaKernelTestCase;
+use Ibexa\Contracts\Test\Core\IbexaKernelTestCase;
 use Ibexa\Core\MVC\Symfony\Event\ScopeChangeEvent;
 use Ibexa\Core\MVC\Symfony\MVCEvents;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use Pagerfanta\Adapter\ArrayAdapter;
+use Pagerfanta\Pagerfanta;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\User\InMemoryUser;
+use Twig\Environment;
 
 /**
  * @covers \Ibexa\Bundle\AdminUi\Controller\NotificationController
@@ -32,15 +35,16 @@ final class NotificationControllerTest extends IbexaKernelTestCase
     protected function setUp(): void
     {
         self::bootKernel();
-        self::setAdministratorUser();
+        $this->getIbexaTestCore()->setAdministratorUser();
 
-        $tokenStorage = self::getContainer()->get('security.token_storage');
-        self::assertInstanceOf(TokenStorageInterface::class, $tokenStorage);
-        $tokenStorage->setToken(new UsernamePasswordToken(new InMemoryUser('admin', null), 'admin', ['ROLE_USER']));
+        $this->getIbexaTestCore()->getServiceByClassName(TokenStorageInterface::class)->setToken(
+            new UsernamePasswordToken(new InMemoryUser('admin', null), 'admin', ['ROLE_USER'])
+        );
 
-        $eventDispatcher = self::getContainer()->get('event_dispatcher');
-        self::assertInstanceOf(EventDispatcherInterface::class, $eventDispatcher);
-        $eventDispatcher->dispatch(new ScopeChangeEvent(new SiteAccess('admin')), MVCEvents::CONFIG_SCOPE_CHANGE);
+        $this->getIbexaTestCore()->getServiceByClassName(EventDispatcherInterface::class)->dispatch(
+            new ScopeChangeEvent(new SiteAccess('admin')),
+            MVCEvents::CONFIG_SCOPE_CHANGE
+        );
     }
 
     /**
@@ -52,16 +56,12 @@ final class NotificationControllerTest extends IbexaKernelTestCase
         array $attributes,
         NotificationQuery $expectedQuery
     ): void {
-        $notificationService = self::getContainer()->get(NotificationService::class);
-        self::assertInstanceOf(NotificationService::class, $notificationService);
+        $notificationService = $this->getIbexaTestCore()->getServiceByClassName(NotificationService::class);
 
         $request = Request::create('/', Request::METHOD_GET, ['search' => ['statuses' => [self::UNREAD_STATUS]]]);
         $request->attributes->add($attributes);
 
-        $controller = self::getContainer()->get(NotificationController::class);
-        self::assertInstanceOf(NotificationController::class, $controller);
-
-        $response = $controller->renderNotificationsPageAction($request, 1);
+        $response = $this->getIbexaTestCore()->getServiceByClassName(NotificationController::class)->renderNotificationsPageAction($request, 1);
 
         self::assertNotSame(
             $notificationService->getNotificationCount(),
@@ -87,5 +87,22 @@ final class NotificationControllerTest extends IbexaKernelTestCase
             ['render_all' => true, 'template' => '@ibexadesign/account/notifications/list.html.twig'],
             new NotificationQuery([new Status([self::UNREAD_STATUS])]),
         ];
+    }
+
+    public function testPaginationLinksKeepSearchQuery(): void
+    {
+        $pager = new Pagerfanta(new ArrayAdapter(range(1, 3)));
+        $pager->setMaxPerPage(1);
+
+        $content = $this->getIbexaTestCore()->getServiceByClassName(Environment::class)->render('@ibexadesign/ui/pagination.html.twig', [
+            'pager' => $pager,
+            'paginaton_params' => [
+                'routeName' => 'ibexa.notifications.render.all',
+                'routeParams' => ['search' => ['statuses' => [self::UNREAD_STATUS]]],
+            ],
+        ]);
+
+        self::assertStringContainsString('href="/notifications/render/all/2?search%5Bstatuses%5D%5B0%5D=1"', $content);
+        self::assertStringContainsString('href="/notifications/render/all/3?search%5Bstatuses%5D%5B0%5D=1"', $content);
     }
 }
