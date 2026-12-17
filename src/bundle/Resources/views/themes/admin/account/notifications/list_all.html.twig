@@ -28,7 +28,7 @@
 
 {% block content %}
     {{ form_start(delete_form, {
-        action: path('ibexa.notifications.delete_multiple'),
+        action: path('ibexa.notifications.delete_multiple', app.request.query.all),
         'attr': {
             'class': 'ibexa-toggle-btn-state ibexa-notification-list__hidden-btn',
             'data-toggle-button-id': '#confirm-selection_remove'
@@ -48,6 +48,7 @@
         ></button>
     {{ form_end(delete_form) }}
     {{ form_start(search_form, {
+        action: path('ibexa.notifications.render.all'),
         attr: { class: 'ibexa-list-search-form' }
     }) }}
         <div class="ibexa-notification-list ibexa-container">

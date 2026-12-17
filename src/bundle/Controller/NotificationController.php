@@ -321,18 +321,18 @@ final class NotificationController extends Controller
         $form->handleRequest($request);
 
         if (!$form->isSubmitted()) {
-            return $this->redirectToRoute('ibexa.notifications.render.all');
+            return $this->redirectToNotificationList($request);
         }
 
         if ($form->isValid()) {
             $result = $this->submitHandler->handle(
                 $form,
-                function (NotificationSelectionData $data): Response {
-                    return $this->processDeleteNotifications($data);
+                function (NotificationSelectionData $data) use ($request): Response {
+                    return $this->processDeleteNotifications($data, $request);
                 }
             );
 
-            return $result ?? $this->redirectToRoute('ibexa.notifications.render.all');
+            return $result ?? $this->redirectToNotificationList($request);
         }
 
         $this->notificationHandler->error(
@@ -342,17 +342,27 @@ final class NotificationController extends Controller
             'ibexa_notifications'
         );
 
-        return $this->redirectToRoute('ibexa.notifications.render.all');
+        return $this->redirectToNotificationList($request);
     }
 
-    private function processDeleteNotifications(NotificationSelectionData $data): RedirectResponse
-    {
+    private function processDeleteNotifications(
+        NotificationSelectionData $data,
+        Request $request
+    ): RedirectResponse {
         foreach (array_keys($data->getNotifications()) as $id) {
             $notification = $this->notificationService->getNotification((int)$id);
             $this->notificationService->deleteNotification($notification);
         }
 
-        return $this->redirectToRoute('ibexa.notifications.render.all');
+        return $this->redirectToNotificationList($request);
+    }
+
+    private function redirectToNotificationList(Request $request): RedirectResponse
+    {
+        return $this->redirectToRoute(
+            'ibexa.notifications.render.all',
+            array_intersect_key($request->query->all(), ['search' => true])
+        );
     }
 }
 

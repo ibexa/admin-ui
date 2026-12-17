@@ -35,6 +35,7 @@ use Swift_Mailer;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 
@@ -84,6 +85,8 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeFieldsByExpressionServiceInterface::class;
 
         yield Provider::class;
+
+        yield FormFactoryInterface::class;
     }
 
     protected static function getExposedServicesById(): iterable
