@@ -11,6 +11,7 @@ namespace Ibexa\AdminUi\Behat\Page;
 use Behat\Mink\Session;
 use Ibexa\AdminUi\Behat\Component\ContentActionsMenu;
 use Ibexa\Behat\Browser\Element\Action\MouseOverAndClick;
+use Ibexa\Behat\Browser\Element\Condition\ElementHasTextCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ChildElementTextCriterion;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Element\ElementInterface;
@@ -48,6 +49,9 @@ class AdminUpdateItemPage extends Page
     public function switchToTab(string $tabName): void
     {
         $this->getHTMLPage()->findAll($this->getLocator('tab'))->getByCriterion(new ElementTextCriterion($tabName))->click();
+        $this->getHTMLPage()
+            ->setTimeout(10)
+            ->waitUntilCondition(new ElementHasTextCondition($this->getHTMLPage(), $this->getLocator('activeTab'), $tabName));
     }
 
     public function getName(): string
@@ -131,6 +135,7 @@ class AdminUpdateItemPage extends Page
             new VisibleCSSLocator('closeButton', '.ibexa-content-edit-container__close'),
             new VisibleCSSLocator('button', '.container button'),
             new VisibleCSSLocator('tab', '.ibexa-anchor-navigation-menu__sections-item'),
+            new VisibleCSSLocator('activeTab', '.ibexa-anchor-navigation-menu__sections-item-btn--active'),
             new VisibleCSSLocator('fieldInput', 'input,textarea'),
         ];
     }
