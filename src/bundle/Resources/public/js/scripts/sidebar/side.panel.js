@@ -5,6 +5,7 @@
     );
     const sidePanelTriggers = [...doc.querySelectorAll('.ibexa-side-panel-trigger')];
     const panelBackdrops = new Map();
+    const clickOutsideHandlers = new Map();
     const defaultBackdrop = new ibexa.core.Backdrop();
     const removeBackdrop = (sidePanel) => {
         const backdrop = panelBackdrops.get(sidePanel) || defaultBackdrop;
@@ -15,6 +16,10 @@
         if (panelBackdrops.has(sidePanel)) {
             panelBackdrops.delete(sidePanel);
         }
+    };
+    const removeClickOutsideHandler = (sidePanel) => {
+        doc.body.removeEventListener('click', clickOutsideHandlers.get(sidePanel), { capture: true });
+        clickOutsideHandlers.delete(sidePanel);
     };
     const showBackdrop = (sidePanel) => {
         if (sidePanel.dataset.backdropClasses) {
@@ -38,7 +43,7 @@
             if (event.target.classList.contains('ibexa-backdrop') && event.target === currentBackdrop.get()) {
                 event.stopPropagation();
                 sidePanel.classList.add(CLASS_HIDDEN);
-                doc.body.removeEventListener('click', handleClickOutside, { capture: true });
+                removeClickOutsideHandler(sidePanel);
                 removeBackdrop(sidePanel);
 
                 if (sidePanel.dataset?.closeReload === 'true') {
@@ -48,12 +53,13 @@
         };
 
         sidePanel.classList.toggle(CLASS_HIDDEN, !shouldBeVisible);
+        removeClickOutsideHandler(sidePanel);
 
         if (shouldBeVisible) {
+            clickOutsideHandlers.set(sidePanel, handleClickOutside);
             doc.body.addEventListener('click', handleClickOutside, { capture: true });
             showBackdrop(sidePanel);
         } else {
-            doc.body.removeEventListener('click', handleClickOutside, { capture: true });
             removeBackdrop(sidePanel);
         }
     };
