@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react';
 import PropTypes from 'prop-types';
 
 import { parse as parseTooltip } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper';
+import { isSafari } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper';
 
 import ToggleSelection from '../toggle-selection/toggle.selection';
 import Icon from '../../../common/icon/icon';
@@ -67,6 +68,10 @@ const FinderLeaf = ({ location }) => {
         'c-finder-leaf--selected': isSelected && !multiple,
         'c-finder-leaf--hidden': location.hidden,
     });
+    const nameContentClassName = createCssClassNames({
+        'c-finder-leaf__name-content': true,
+        'ibexa-safari-tooltip': isSafari(),
+    });
 
     useEffect(() => {
         parseTooltip(document.querySelector('.c-udw-tab'));
@@ -75,18 +80,20 @@ const FinderLeaf = ({ location }) => {
     return (
         <div className={className} onClick={markLocation}>
             {renderToggleSelection()}
-            <span
-                className="c-finder-leaf__name"
-                title={location.ContentInfo.Content.TranslatedName}
-                data-tooltip-container-selector=".c-udw-tab"
-            >
+            <span className="c-finder-leaf__name">
                 <span className="c-finder-leaf__icon-wrapper">
                     <Icon
                         extraClasses="ibexa-icon--small ibexa-icon--base-dark"
                         customPath={contentTypesMap[location.ContentInfo.Content.ContentType._href].thumbnail}
                     />
                 </span>
-                <span className="c-finder-leaf__name-content">{location.ContentInfo.Content.TranslatedName}</span>
+                <span
+                    className={nameContentClassName}
+                    title={location.ContentInfo.Content.TranslatedName}
+                    data-tooltip-container-selector=".c-udw-tab"
+                >
+                    {location.ContentInfo.Content.TranslatedName}
+                </span>
                 {location.hidden && <Icon name="view-hide" extraClasses="ibexa-icon--small c-finder-leaf__hidden-icon" />}
             </span>
         </div>
