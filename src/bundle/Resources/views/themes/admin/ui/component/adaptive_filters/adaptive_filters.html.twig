@@ -64,12 +64,16 @@
 {% set attr_fake_expanded_toggler_btn = attr_fake_expanded_toggler_btn|merge({
     class: ('ibexa-adaptive-filters__toggler--fake '
         ~ attr_fake_expanded_toggler_btn.class|default(''))|trim,
+    tabindex: '-1',
+    'aria-hidden': 'true',
 }) %}
 
 {% set attr_fake_collapsed_toggler_btn = basic_attr_toggler_btn %}
 {% set attr_fake_collapsed_toggler_btn = attr_fake_collapsed_toggler_btn|merge({
     class: ('ibexa-adaptive-filters__toggler--fake ibexa-adaptive-filters__toggler--collapsed '
         ~ attr_fake_collapsed_toggler_btn.class|default(''))|trim,
+    tabindex: '-1',
+    'aria-hidden': 'true',
 }) %}
 
 {% macro collapse_btn(attr, expand_label, collapse_label) %}
