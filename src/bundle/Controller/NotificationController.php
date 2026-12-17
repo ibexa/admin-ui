@@ -112,7 +112,9 @@ final class NotificationController extends Controller
         $searchForm = $this->createForm(SearchType::class);
         $searchForm->handleRequest($request);
 
-        $query = $this->getNotificationQuery($request, $searchForm);
+        $query = $request->attributes->getBoolean('render_all')
+            ? $this->getNotificationQuery($searchForm)
+            : new NotificationQuery();
 
         $pagerfanta = new Pagerfanta(
             new NotificationAdapter($this->notificationService, $query)
@@ -141,24 +143,10 @@ final class NotificationController extends Controller
     /**
      * @param FormInterface<SearchQueryData|null> $searchForm
      */
-    private function getNotificationQuery(
-        Request $request,
-        FormInterface $searchForm
-    ): NotificationQuery {
-        $session = $request->getSession();
-
+    private function getNotificationQuery(FormInterface $searchForm): NotificationQuery
+    {
         if ($searchForm->isSubmitted() && $searchForm->isValid()) {
-            $data = $searchForm->getData();
-            $session->set('notifications_filters', $data);
-
-            return $this->buildQuery($data);
-        }
-
-        $data = $session->get('notifications_filters');
-        if ($data !== null) {
-            $searchForm->setData($data);
-
-            return $this->buildQuery($data);
+            return $this->buildQuery($searchForm->getData());
         }
 
         return new NotificationQuery();

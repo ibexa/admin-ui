@@ -13,6 +13,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -63,6 +64,8 @@ final class SearchType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => SearchQueryData::class,
+            'method' => Request::METHOD_GET,
+            'csrf_protection' => false,
             'translation_domain' => 'ibexa_notifications',
         ]);
     }
