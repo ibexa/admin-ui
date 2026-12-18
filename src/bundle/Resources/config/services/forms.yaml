@@ -46,11 +46,6 @@ services:
         arguments:
             $configResolver: '@ibexa.config.resolver'
 
-    Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentCreateContentTypeChoiceLoader:
-        arguments:
-            $contentTypeChoiceLoader: '@Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentTypeChoiceLoader'
-            $eventDispatcher: '@event_dispatcher'
-
     Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentCreateLanguageChoiceLoader: ~
 
     Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentEditTranslationChoiceLoader: ~
@@ -83,7 +78,8 @@ services:
 
     Ibexa\AdminUi\Form\Type\Content\Draft\ContentCreateType:
         arguments:
-            $contentCreateContentTypeChoiceLoader: '@Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentCreateContentTypeChoiceLoader'
+            $contentTypeChoiceLoader: '@Ibexa\AdminUi\Form\Type\ChoiceList\Loader\ContentTypeChoiceLoader'
+            $eventDispatcher: '@event_dispatcher'
             $languageChoiceLoader: '@Ibexa\AdminUi\Form\Type\ChoiceList\Loader\LanguageChoiceLoader'
 
     Ibexa\AdminUi\Form\Type\Content\Draft\ContentEditType: ~
