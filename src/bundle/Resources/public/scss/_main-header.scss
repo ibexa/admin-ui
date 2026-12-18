@@ -48,6 +48,7 @@
             .ibexa-app-switcher-toggler.ids-btn {
                 --ids-default-text-color: #{$ibexa-color-black};
                 --ids-focus-text-color: #{$ibexa-color-black};
+                --ids-focus-border-color: #{$ibexa-color-primary};
                 --ids-focus-box-shadow: #{$box-shadow-focus-primary};
             }
         }
@@ -61,6 +62,12 @@
 
     &__brand {
         display: inline-block;
+
+        &:focus-visible {
+            box-shadow:
+                0 0 0 calculateRem(1px) $ibexa-color-white,
+                $box-shadow-focus-dark_surface;
+        }
     }
 
     &__brand-image {

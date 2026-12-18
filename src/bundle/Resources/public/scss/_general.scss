@@ -1,6 +1,7 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/drag-and-drop' as *;
+@use '@ids-assets/scss/variables' as *;
 
 html {
     min-height: 100vh;
@@ -22,16 +23,24 @@ a {
         color: $ibexa-color-dark-300;
     }
 
-    &:where(:not(.ids-btn, .ids-tabs__tab)) {
-        &:active,
-        &:focus,
-        &:hover {
-            color: $ibexa-color-primary;
-        }
+    &:where(:not(.ids-btn, .ids-tabs__tab)):hover {
+        color: $ibexa-color-primary;
+    }
+
+    &:where(:not([class])) {
+        margin-inline: calculateRem(-2px);
+        padding-inline: calculateRem(2px);
     }
 
     &:focus {
         outline: none;
+    }
+
+    &:where(:focus-visible) {
+        border-radius: $border-radius-small;
+        box-shadow:
+            0 0 0 calculateRem(1px) $ibexa-color-primary,
+            $box-shadow-focus-primary;
     }
 }
 
