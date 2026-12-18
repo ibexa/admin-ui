@@ -145,6 +145,7 @@ final class NotificationControllerTest extends IbexaKernelTestCase
             ]);
 
         self::assertStringContainsString('action="/notification/delete-multiple?search%5Bstatuses%5D%5B0%5D=1"', $content);
+        self::assertStringContainsString('name="search" method="get" action="/notifications/render/all"', $content);
         self::assertStringContainsString('href="/notifications/render/all/2?search%5Bstatuses%5D%5B0%5D=1"', $content);
         self::assertStringContainsString('href="/notifications/render/all/3?search%5Bstatuses%5D%5B0%5D=1"', $content);
     }
