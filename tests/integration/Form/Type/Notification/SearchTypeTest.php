@@ -14,7 +14,6 @@ use Ibexa\Contracts\Core\Test\IbexaKernelTestCase;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * @covers \Ibexa\AdminUi\Form\Type\Notification\SearchType
@@ -27,11 +26,6 @@ final class SearchTypeTest extends IbexaKernelTestCase
 
         self::assertSame(Request::METHOD_GET, $config->getMethod());
         self::assertFalse($config->getOption('csrf_protection'));
-
-        $resolver = new OptionsResolver();
-        $config->getType()->getInnerType()->configureOptions($resolver);
-
-        self::assertFalse($resolver->resolve()['csrf_protection'] ?? null);
     }
 
     /**

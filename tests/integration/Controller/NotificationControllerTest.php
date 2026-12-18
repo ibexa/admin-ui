@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\AdminUi\Controller;
 
+use Ibexa\AdminUi\Form\Type\Notification\NotificationSelectionType;
+use Ibexa\AdminUi\Form\Type\Notification\SearchType;
 use Ibexa\Bundle\AdminUi\Controller\NotificationController;
 use Ibexa\Contracts\Core\Repository\NotificationService;
 use Ibexa\Contracts\Core\Repository\Values\Notification\Query\Criterion\Status;
@@ -19,11 +21,15 @@ use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Pagerfanta\Adapter\ArrayAdapter;
 use Pagerfanta\Pagerfanta;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\User\InMemoryUser;
 use Twig\Environment;
+use Twig\Extra\String\StringExtension;
+use Twig\Loader\ArrayLoader;
+use Twig\Loader\ChainLoader;
 
 /**
  * @covers \Ibexa\Bundle\AdminUi\Controller\NotificationController
@@ -51,17 +57,21 @@ final class NotificationControllerTest extends IbexaKernelTestCase
      * @dataProvider provideRequestAttributesAndExpectedQuery
      *
      * @param array<string, mixed> $attributes
+     * @param array<string, mixed> $query
      */
     public function testStatusFilterFromQueryIsAppliedOnlyOnList(
         array $attributes,
+        array $query,
         NotificationQuery $expectedQuery
     ): void {
         $notificationService = $this->getIbexaTestCore()->getServiceByClassName(NotificationService::class);
 
-        $request = Request::create('/', Request::METHOD_GET, ['search' => ['statuses' => [self::UNREAD_STATUS]]]);
+        $request = Request::create('/', Request::METHOD_GET, $query);
         $request->attributes->add($attributes);
 
-        $response = $this->getIbexaTestCore()->getServiceByClassName(NotificationController::class)->renderNotificationsPageAction($request, 1);
+        $response = $this->getIbexaTestCore()
+            ->getServiceByClassName(NotificationController::class)
+            ->renderNotificationsPageAction($request, 1);
 
         self::assertNotSame(
             $notificationService->getNotificationCount(),
@@ -74,34 +84,67 @@ final class NotificationControllerTest extends IbexaKernelTestCase
     }
 
     /**
-     * @return iterable<string, array{array<string, mixed>, NotificationQuery}>
+     * @return iterable<string, array{array<string, mixed>, array<string, mixed>, NotificationQuery}>
      */
     public static function provideRequestAttributesAndExpectedQuery(): iterable
     {
+        $listAttributes = ['render_all' => true, 'template' => '@ibexadesign/account/notifications/list.html.twig'];
+        $unreadQuery = ['search' => ['statuses' => [self::UNREAD_STATUS]]];
+
         yield 'notification panel ignores the filter' => [
             [],
+            $unreadQuery,
             new NotificationQuery(),
         ];
 
         yield 'notification list applies the filter' => [
-            ['render_all' => true, 'template' => '@ibexadesign/account/notifications/list.html.twig'],
+            $listAttributes,
+            $unreadQuery,
             new NotificationQuery([new Status([self::UNREAD_STATUS])]),
+        ];
+
+        yield 'notification list without submitted filters' => [
+            $listAttributes,
+            [],
+            new NotificationQuery(),
+        ];
+
+        yield 'notification list ignores invalid filters' => [
+            $listAttributes,
+            ['search' => ['statuses' => ['5']]],
+            new NotificationQuery(),
         ];
     }
 
-    public function testPaginationLinksKeepSearchQuery(): void
+    public function testListTemplateKeepsSearchQueryInUrls(): void
     {
+        $query = ['search' => ['statuses' => [self::UNREAD_STATUS]]];
+        $request = Request::create('/', Request::METHOD_GET, $query);
+
+        $formFactory = $this->getIbexaTestCore()->getServiceByClassName(FormFactoryInterface::class);
         $pager = new Pagerfanta(new ArrayAdapter(range(1, 3)));
         $pager->setMaxPerPage(1);
 
-        $content = $this->getIbexaTestCore()->getServiceByClassName(Environment::class)->render('@ibexadesign/ui/pagination.html.twig', [
-            'pager' => $pager,
-            'paginaton_params' => [
-                'routeName' => 'ibexa.notifications.render.all',
-                'routeParams' => ['search' => ['statuses' => [self::UNREAD_STATUS]]],
-            ],
-        ]);
+        $twig = $this->getIbexaTestCore()->getServiceByClassName(Environment::class);
+        $twig->addExtension(new StringExtension());
+        $twig->setLoader(new ChainLoader([
+            new ArrayLoader(['@ibexadesign/ui/layout.html.twig' => '{% block content %}{% endblock %}']),
+            $twig->getLoader(),
+        ]));
 
+        $content = $twig
+            ->load('@ibexadesign/account/notifications/list_all.html.twig')
+            ->render([
+                'app' => (object)['request' => $request],
+                'delete_form' => $formFactory->create(NotificationSelectionType::class)->createView(),
+                'search_form' => $formFactory->create(SearchType::class)->createView(),
+                'pager' => $pager,
+                'no_items' => false,
+                'notifications' => [],
+                'notifications_count_interval' => 10,
+            ]);
+
+        self::assertStringContainsString('action="/notification/delete-multiple?search%5Bstatuses%5D%5B0%5D=1"', $content);
         self::assertStringContainsString('href="/notifications/render/all/2?search%5Bstatuses%5D%5B0%5D=1"', $content);
         self::assertStringContainsString('href="/notifications/render/all/3?search%5Bstatuses%5D%5B0%5D=1"', $content);
     }
