@@ -85,9 +85,19 @@
     };
     const updatePendingNotificationsView = (notificationsInfo) => {
         const noticeDot = doc.querySelector('.ibexa-header-user-menu__notice-dot');
+        const togglerBtn = doc.querySelector('.ibexa-header-user-menu__notifications-toggler');
+        const hasNoPendingNotifications = notificationsInfo.pending === 0;
+        const togglerLabel = hasNoPendingNotifications
+            ? Translator.trans(/* @Desc("Notifications") */ 'notifications.toggler.label', {}, 'ibexa_notifications')
+            : Translator.trans(
+                  /* @Desc("Notifications, %count% unread") */ 'notifications.toggler.label.unread',
+                  { count: notificationsInfo.pending },
+                  'ibexa_notifications',
+              );
 
         noticeDot.dataset.count = notificationsInfo.pending;
-        noticeDot.classList.toggle('ibexa-header-user-menu__notice-dot--no-notice', notificationsInfo.pending === 0);
+        noticeDot.classList.toggle('ibexa-header-user-menu__notice-dot--no-notice', hasNoPendingNotifications);
+        togglerBtn.setAttribute('aria-label', togglerLabel);
     };
     const setPendingNotificationCount = (notificationsInfo) => {
         updatePendingNotificationsView(notificationsInfo);

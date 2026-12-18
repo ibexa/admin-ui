@@ -27,7 +27,9 @@
                     <a
                         class="ibexa-app-switcher__link {% if is_active %}ibexa-app-switcher__link--active{% endif %}"
                         href="{{ is_active and active_app_href ? active_app_href : app.href }}"
-                        {% if not is_active %}
+                        {% if is_active %}
+                            aria-current="true"
+                        {% else %}
                             target="_blank"
                             rel="noopener noreferrer"
                         {% endif %}

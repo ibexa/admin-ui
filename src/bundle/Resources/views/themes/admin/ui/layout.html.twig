@@ -174,7 +174,10 @@
                             } %}
                             {% set main_menu = knp_menu_get('ezplatform_admin_ui.menu.main', [], main_menu_context) %}
 
-                            <nav class="ibexa-main-menu">
+                            <nav
+                                class="ibexa-main-menu"
+                                aria-label="{{ 'main_menu.label'|trans({}, 'ibexa_menu')|desc('Main menu') }}"
+                            >
                                 {{ knp_menu_render(main_menu, {
                                     'depth': 1,
                                     'template': '@ibexadesign/ui/menu/main.html.twig',

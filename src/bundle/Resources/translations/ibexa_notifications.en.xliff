@@ -196,6 +196,16 @@
         <target state="new">Cannot update this notification</target>
         <note>key: notifications.modal.message.error.update</note>
       </trans-unit>
+      <trans-unit id="0f31c622d04646db2a8a159b1b865bc48fe8057a" resname="notifications.toggler.label">
+        <source>Notifications</source>
+        <target state="new">Notifications</target>
+        <note>key: notifications.toggler.label</note>
+      </trans-unit>
+      <trans-unit id="017aec20a9ee8849ebe60f0bb346c8b990f0bc99" resname="notifications.toggler.label.unread">
+        <source>Notifications, %count% unread</source>
+        <target state="new">Notifications, %count% unread</target>
+        <note>key: notifications.toggler.label.unread</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

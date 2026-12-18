@@ -326,6 +326,21 @@
         <target state="new">Expand</target>
         <note>key: main_menu.action.expand</note>
       </trans-unit>
+      <trans-unit id="3476ab38b1b40434baf1121aa81dbaabd4e8c7fc" resname="main_menu.action.hide_subitems">
+        <source>Hide %label% subitems</source>
+        <target state="new">Hide %label% subitems</target>
+        <note>key: main_menu.action.hide_subitems</note>
+      </trans-unit>
+      <trans-unit id="d47d611f590459025a72de08d98ecc0d83a94f6b" resname="main_menu.action.show_subitems">
+        <source>Show %label% subitems</source>
+        <target state="new">Show %label% subitems</target>
+        <note>key: main_menu.action.show_subitems</note>
+      </trans-unit>
+      <trans-unit id="52649a3cea7304fa14eb60521eed3f168b536fa1" resname="main_menu.label">
+        <source>Main menu</source>
+        <target state="new">Main menu</target>
+        <note>key: main_menu.label</note>
+      </trans-unit>
       <trans-unit id="f3561dffc3e7e63e03f3f5d1a4e2b4eda80e051a" resname="object_state_create__sidebar_right__cancel">
         <source>Discard changes</source>
         <target state="new">Discard changes</target>
@@ -520,6 +535,11 @@
         <source>Save and close</source>
         <target state="new">Save and close</target>
         <note>key: user_edit__sidebar_right__update</note>
+      </trans-unit>
+      <trans-unit id="f3fe8cb2067066637a455507430de5a6a34924e8" resname="user_menu.toggler.label">
+        <source>Account menu, %name%</source>
+        <target state="new">Account menu, %name%</target>
+        <note>key: user_menu.toggler.label</note>
       </trans-unit>
       <trans-unit id="d79a55ddd58ecf56b4edb39c794c858d649481e2" resname="user_password_change__sidebar_right__cancel">
         <source>Discard</source>

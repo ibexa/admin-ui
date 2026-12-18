@@ -31,6 +31,11 @@
         <target state="new">Search</target>
         <note>key: global_search.focus.hint</note>
       </trans-unit>
+      <trans-unit id="dbbc80f4f2d67564ad1ef020f12df3ad653523fd" resname="global_search.input.label">
+        <source>Search</source>
+        <target state="new">Search</target>
+        <note>key: global_search.input.label</note>
+      </trans-unit>
       <trans-unit id="7100bfb6741e032fcfcc681f3eceef78650e4672" resname="header.search">
         <source>Search...</source>
         <target state="new">Search...</target>
