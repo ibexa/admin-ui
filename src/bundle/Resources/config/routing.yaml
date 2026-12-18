@@ -919,7 +919,7 @@ ibexa.notifications.render.all:
         page: 1
         template: '@ibexadesign/account/notifications/list_all.html.twig'
         render_all: true
-    methods: [ GET, POST ]
+    methods: [ GET ]
     requirements:
         page: '\d+'
 
