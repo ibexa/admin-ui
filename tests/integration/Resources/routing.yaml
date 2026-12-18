@@ -11,3 +11,6 @@ ibexa.rest:
 
 ibexa.user:
     resource: '@IbexaUserBundle/Resources/config/routing.yaml'
+
+ibexa.core.internal:
+    resource: '@IbexaCoreBundle/Resources/config/routing/internal.yml'
