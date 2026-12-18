@@ -13,13 +13,26 @@
         cursor: not-allowed;
         color: $ibexa-color-dark-300;
         white-space: nowrap;
-        overflow: clip;
-        overflow-clip-margin: calculateRem(5px);
+        overflow: hidden;
         text-overflow: ellipsis;
         max-width: calculateRem(300px);
 
         &::before {
             color: $ibexa-color-dark;
+        }
+
+        &:has(> .breadcrumb-item__link) {
+            display: flex;
+            align-items: flex-start;
+            min-width: 0;
+            overflow: visible;
+        }
+
+        &__link {
+            margin-inline: calculateRem(-2px);
+            padding-inline: calculateRem(2px);
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
     }
 }
