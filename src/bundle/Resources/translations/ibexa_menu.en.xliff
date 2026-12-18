@@ -46,6 +46,11 @@
         <target state="new">Hide</target>
         <note>key: content__sidebar_right__hide</note>
       </trans-unit>
+      <trans-unit id="6affe8231bdaba08dcea95eba32baca3c3767db2" resname="content__sidebar_right__impersonate">
+        <source>Impersonate</source>
+        <target state="new">Impersonate</target>
+        <note>key: content__sidebar_right__impersonate</note>
+      </trans-unit>
       <trans-unit id="1c34612eb7cf79bac694e81bbc563388bfa3b2bd" resname="content__sidebar_right__invite">
         <source>Invite members</source>
         <target state="new">Invite members</target>
@@ -495,6 +500,11 @@
         <source>Logout</source>
         <target state="new">Logout</target>
         <note>key: user__content</note>
+      </trans-unit>
+      <trans-unit id="9c5f11ee5b817f3982057af625ccb763f98fbc76" resname="user__exit_impersonation">
+        <source>Exit impersonation</source>
+        <target state="new">Exit impersonation</target>
+        <note>key: user__exit_impersonation</note>
       </trans-unit>
       <trans-unit id="d4a0cfb90774164e94f11e2a4f019a2538faebcf" resname="user__settings">
         <source>User settings</source>

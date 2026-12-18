@@ -1,0 +1,28 @@
+{% trans_default_domain 'ibexa_impersonation' %}
+
+{% set title = 'impersonation.banner.title'|trans({
+    '%user%': ibexa_content_name(impersonated),
+    '%login%': impersonated.login,
+})|desc('You are impersonating %user% (%login%)') %}
+{% set description = 'impersonation.banner.description'|trans({
+    '%impersonator%': ibexa_content_name(impersonator),
+})|desc('Everything you do is done as this user and recorded as impersonated by %impersonator%.') %}
+{% set exit_label = 'impersonation.banner.exit'|trans|desc('Exit impersonation') %}
+
+<div class="ibexa-impersonation-banner">
+    <twig:ibexa:alert type="warning" :title="title">
+        <twig:block name="content">
+            {{ description }}
+        </twig:block>
+        <twig:block name="actions">
+            <twig:ibexa:link
+                href="{{ exit_path }}"
+                type="secondary"
+                size="small"
+                icon="arrows-reload-user"
+            >
+                {{ exit_label }}
+            </twig:ibexa:link>
+        </twig:block>
+    </twig:ibexa:alert>
+</div>
