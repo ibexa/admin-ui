@@ -1,0 +1,11 @@
+name: Notify Slack about CI results
+
+on:
+  workflow_run:
+    workflows: ["Backend CI"]
+    types: [completed]
+
+jobs:
+  notify:
+    uses: ibexa/gh-workflows/.github/workflows/notify-slack-ci.yml@main
+    secrets: inherit
