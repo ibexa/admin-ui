@@ -39,6 +39,10 @@
         'class': link_classes|join(' '),
     }) %}
 
+    {% if matcher.isCurrent(item) and not renderItemAsGroup|default(false) %}
+        {% set link_attributes = link_attributes|merge({ 'aria-current': 'page' }) %}
+    {% endif %}
+
     {% if item.extras.title is defined %}
         {% set link_attributes = link_attributes|merge({ title: item.extras.title }) %}
     {% endif %}

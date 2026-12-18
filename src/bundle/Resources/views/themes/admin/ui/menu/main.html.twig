@@ -73,6 +73,7 @@
         class="{{ classes|join(' ') }}"
         aria-controls="{{ item.name }}"
         icon_url="{{ icon_path }}"
+        {{ ...(matcher.isCurrent(item) ? { 'aria-current': 'page' } : {}) }}
     >
         {{ include('@ibexadesign/ui/menu/main_menu_item_label.html.twig', {
             item: item,
@@ -97,6 +98,11 @@
     {% endif %}
 
     {% if item.hasChildren %}
+        {% set translation_domain = item.extra('translation_domain', 'messages') %}
+        {% set item_label = translation_domain is same as(false)
+            ? item.label
+            : item.label|trans(item.extra('translation_params', {}), translation_domain)
+        %}
         {% set popup_id = '%s-popup'|format(item.name) %}
         {% set popup_trigger_classes = (action_classes|merge(['ibexa-main-menu__item-action--popup-trigger']))|join(' ') %}
         {% set accordion_trigger_classes = (action_classes|merge(['ibexa-main-menu__item-action--accordion-trigger']))|join(' ') %}
@@ -125,6 +131,8 @@
             :initiallyExpanded="is_menu_expanded and matcher.isAncestor(item, options.matchingDepth)"
             expanderType="chevron"
             :expanderHasLabel="false"
+            expanderExpandLabel="{{ 'main_menu.action.show_subitems'|trans({ '%label%': item_label }, 'ibexa_menu')|desc('Show %label% subitems') }}"
+            expanderCollapseLabel="{{ 'main_menu.action.hide_subitems'|trans({ '%label%': item_label }, 'ibexa_menu')|desc('Hide %label% subitems') }}"
         >
             <twig:block name="header">
                 <twig:ibexa:button
@@ -166,13 +174,18 @@
 {% endblock %}
 
 {% block popupLinkElement %}
+    {% set is_current = matcher.isCurrent(item) %}
     {% set classes = [
         'ibexa-popup-menu__item-content',
         'ibexa-main-menu-popup__item-content',
-        (matcher.isCurrent(item) ? 'ibexa-main-menu-popup__item-content--current')
+        (is_current ? 'ibexa-main-menu-popup__item-content--current')
     ] %}
 
-    <a href="{{ item.uri }}" class="{{ classes|join(' ') }}">
+    <a
+        href="{{ item.uri }}"
+        class="{{ classes|join(' ') }}"
+        {% if is_current %}aria-current="page"{% endif %}
+    >
         {{ include('@ibexadesign/ui/menu/main_menu_item_label.html.twig', {
             item: item,
         }) }}

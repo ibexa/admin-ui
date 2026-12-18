@@ -41,6 +41,8 @@
     height: calc(100vh - #{calculateRem(64px)});
 
     &__navbar {
+        --ids-mode: dark;
+
         display: flex;
         flex-direction: column;
         width: calculateRem(264px);
@@ -236,8 +238,8 @@
             &:focus-visible {
                 outline: none;
                 box-shadow:
-                    0 0 0 calculateRem(1px) $color-primary-80,
-                    $box-shadow-focus-primary;
+                    0 0 0 calculateRem(1px) $color-neutral-10,
+                    $box-shadow-focus-dark_surface;
             }
 
             &.ibexa-main-menu__item-action--current {
@@ -250,6 +252,8 @@
         }
 
         &.ids-btn {
+            --ids-focus-border-color: #{$color-neutral-10};
+
             min-width: 0;
             justify-content: flex-start;
             fill: $ibexa-color-white;
@@ -290,8 +294,8 @@
 
             &:has(.ids-btn:focus-visible) {
                 box-shadow:
-                    0 0 0 calculateRem(1px) $color-primary-80,
-                    $box-shadow-focus-primary;
+                    inset 0 0 0 calculateRem(1px) $color-neutral-10,
+                    $box-shadow-focus-dark_surface;
             }
 
             .ids-btn:focus-visible {
@@ -364,7 +368,6 @@
             --ids-hover-text-color: #{$color-neutral-100};
             --ids-active-text-color: #{$color-neutral-100};
             --ids-focus-text-color: #{$color-neutral-160};
-            --ids-focus-box-shadow: #{$box-shadow-focus-dark_surface};
 
             padding: 0 calculateRem(7px);
 

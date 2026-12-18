@@ -9,14 +9,21 @@
         <button
             class="ibexa-header-user-menu__notifications-toggler ibexa-side-panel-trigger"
             data-side-panel-selector="#view-notifications"
+            aria-label="{{ 'notifications.toggler.label'|trans({}, 'ibexa_notifications')|desc('Notifications') }}"
         >
             <svg class="ibexa-icon ibexa-icon--small-medium ibexa-icon--light">
                 <use xlink:href="{{ ibexa_icon_path('bell') }}"></use>
             </svg>
-            <span class="ibexa-header-user-menu__notice-dot ibexa-header-user-menu__notice-dot--no-notice"></span>
+            <span
+                class="ibexa-header-user-menu__notice-dot ibexa-header-user-menu__notice-dot--no-notice"
+                aria-hidden="true"
+            ></span>
         </button>
         {{ ibexa_twig_component_group('admin-ui-header-user-menu-middle') }}
-        <button class="ibexa-header-user-menu__toggler">
+        <button
+            class="ibexa-header-user-menu__toggler"
+            aria-label="{{ 'user_menu.toggler.label'|trans({ '%name%': user.name }, 'ibexa_menu')|desc('Account menu, %name%') }}"
+        >
             <div class="ibexa-header-user-menu__thumbnail-wrapper">
                 {% include '@ibexadesign/ui/component/user_thumbnail/user_thumbnail.html.twig' with {
                     user: user,
