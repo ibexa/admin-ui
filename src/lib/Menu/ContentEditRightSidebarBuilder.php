@@ -105,7 +105,11 @@ class ContentEditRightSidebarBuilder extends AbstractBuilder implements Translat
         $target = (new Target\Builder\VersionBuilder())->translateToAnyLanguageOf([$language->languageCode])->build();
         $canPublish = $this->permissionResolver->canUser('content', 'publish', $content, [$target]);
         $canEdit = $this->permissionResolver->canUser('content', 'edit', $content, [$target]);
-        $canDelete = $this->permissionResolver->canUser('content', 'versionremove', $content);
+        // "Delete draft" removes this draft Version. Mirrors ContentService::deleteVersion(): for never published
+        // Content the draft is the only Version, and removing it removes the whole Content item.
+        $versionInfo = $content->getVersionInfo();
+        $versionRemovalTargets = $versionInfo->getContentInfo()->isPublished() ? [new Target\VersionRemoval()] : [];
+        $canDelete = $this->permissionResolver->canUser('content', 'versionremove', $versionInfo, $versionRemovalTargets);
 
         $publishAttributes = [
             'class' => self::BTN_TRIGGER_CLASS,
