@@ -145,9 +145,21 @@ class ValueFactory
             'userCanRemove' => $this->permissionResolver->canUser(
                 'content',
                 'versionremove',
-                $versionInfo
+                $versionInfo,
+                $this->getVersionRemovalTargets($versionInfo)
             ),
         ]);
+    }
+
+    /**
+     * Mirrors ContentService::deleteVersion(): removing a Version of published Content is a plain Version removal,
+     * while removing the only Version of never published Content removes the whole Content item.
+     *
+     * @return Target\VersionRemoval[]
+     */
+    private function getVersionRemovalTargets(VersionInfo $versionInfo): array
+    {
+        return $versionInfo->getContentInfo()->isPublished() ? [new Target\VersionRemoval()] : [];
     }
 
     /**
