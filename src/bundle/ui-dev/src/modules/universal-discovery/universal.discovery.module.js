@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import Icon from '../common/icon/icon';
 import deepClone from '../common/helpers/deep.clone.helper';
 import { createCssClassNames } from '../common/helpers/css.class.names';
+import { showErrorNotification } from '../common/services/notification.service';
 import { useLoadedLocationsReducer } from './hooks/useLoadedLocationsReducer';
 import { useSelectedLocationsReducer } from './hooks/useSelectedLocationsReducer';
 import {
@@ -246,28 +247,34 @@ const UniversalDiscoveryModule = (props) => {
 
         preselectionQueueRef.current = [];
 
-        props.getPreselectedLocationsIds(queuedLocations.map(({ id }) => id)).then((preselectedLocationsIds) => {
-            const preselectedLocations = queuedLocations.filter(({ id }) => preselectedLocationsIds.includes(id));
-            const loadedLocations = preselectedLocations.filter(({ ContentInfo }) => ContentInfo);
-            const notLoadedLocationsIds = preselectedLocations.filter(({ ContentInfo }) => !ContentInfo).map(({ id }) => id);
+        props
+            .getPreselectedLocationsIds(queuedLocations.map(({ id }) => id))
+            .then((preselectedLocationsIds) => {
+                const preselectedLocations = queuedLocations.filter(({ id }) => preselectedLocationsIds.includes(id));
+                const loadedLocations = preselectedLocations.filter(({ ContentInfo }) => ContentInfo);
+                const notLoadedLocationsIds = preselectedLocations.filter(({ ContentInfo }) => !ContentInfo).map(({ id }) => id);
 
-            if (loadedLocations.length) {
-                dispatchSelectedLocationsAction({ type: 'PRESELECT_LOCATIONS', locations: loadedLocations });
-            }
+                if (loadedLocations.length) {
+                    dispatchSelectedLocationsAction({ type: 'PRESELECT_LOCATIONS', locations: loadedLocations });
+                }
 
-            if (notLoadedLocationsIds.length) {
-                findLocationsById(
-                    {
-                        ...restInfo,
-                        noLanguageCode: true,
-                        useAlwaysAvailable: true,
-                        id: notLoadedLocationsIds.join(','),
-                        limit: notLoadedLocationsIds.length,
-                    },
-                    (locations) => dispatchSelectedLocationsAction({ type: 'PRESELECT_LOCATIONS', locations }),
-                );
-            }
-        });
+                if (notLoadedLocationsIds.length) {
+                    findLocationsById(
+                        {
+                            ...restInfo,
+                            noLanguageCode: true,
+                            useAlwaysAvailable: true,
+                            id: notLoadedLocationsIds.join(','),
+                            limit: notLoadedLocationsIds.length,
+                        },
+                        (locations) => dispatchSelectedLocationsAction({ type: 'PRESELECT_LOCATIONS', locations }),
+                    );
+                }
+            })
+            .catch((error) => {
+                queuedLocations.forEach(({ id }) => preselectionCheckedIdsRef.current.delete(id));
+                showErrorNotification(error);
+            });
     };
     const enqueuePreselection = useCallback((location) => {
         if (!props.getPreselectedLocationsIds || preselectionCheckedIdsRef.current.has(location.id)) {
