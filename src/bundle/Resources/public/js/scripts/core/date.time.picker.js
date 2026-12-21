@@ -85,6 +85,10 @@ class DateTimePicker {
         }
 
         const timestamps = dates.map((date) => {
+            if (!this.flatpickrConfig.enableSeconds) {
+                date.setSeconds(0, 0);
+            }
+
             const { timezone } = getAdminUiConfig();
             const selectedDateWithUserTimezone = convertDateToTimezone(date, timezone, true);
             const timestamp = Math.floor(selectedDateWithUserTimezone.valueOf() / 1000);
