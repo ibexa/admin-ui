@@ -1,0 +1,11 @@
+{
+    "recipesEndpoint": "",
+    "packages": [
+        {
+            "requirement": "dev-IBX-12283_cant-delete-own-draft-with-owner-limitation as 4.6.x-dev",
+            "repositoryUrl": "https://github.com/ibexa/core.git",
+            "package": "ibexa/core",
+            "shouldBeAddedAsVCS": false
+        }
+    ]
+}
