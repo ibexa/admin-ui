@@ -1,4 +1,7 @@
 (function (global, doc, ibexa) {
+    const SELECTOR_NON_TRANSLATABLE_FIELD = '.ibexa-field-edit--nontranslatable';
+    const SELECTOR_FIELD_LABEL = '.ibexa-field-edit__label';
+
     class BaseFieldValidator {
         constructor(config) {
             this.classInvalid = config.classInvalid;
@@ -183,10 +186,33 @@
                 return;
             }
 
+            this.explainNonTranslatableFieldError(validationResult, event.target);
+
             this.toggleInvalidState(validationResult.isError, config, event.target);
             this.toggleErrorMessage(validationResult, config, event.target);
 
             return validationResult;
+        }
+
+        explainNonTranslatableFieldError(validationResult, input) {
+            if (!validationResult.isError || !(input instanceof HTMLElement)) {
+                return;
+            }
+
+            const fieldNode = input.closest(SELECTOR_NON_TRANSLATABLE_FIELD);
+
+            if (!fieldNode || !ibexa.errors.invalidNonTranslatableField) {
+                return;
+            }
+
+            const { mainLanguageCode } = fieldNode.dataset;
+            const mainLanguage = ibexa.adminUiConfig?.languages?.mappings?.[mainLanguageCode]?.name ?? mainLanguageCode;
+            const labelNode = fieldNode.querySelector(SELECTOR_FIELD_LABEL);
+            const fieldName = labelNode ? labelNode.innerText.trim() : '';
+
+            validationResult.errorMessage = ibexa.errors.invalidNonTranslatableField
+                .replace('{fieldName}', () => fieldName)
+                .replace('{mainLanguage}', () => mainLanguage);
         }
 
         /**

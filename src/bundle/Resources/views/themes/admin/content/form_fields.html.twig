@@ -108,6 +108,9 @@
     {% set label_attr = label_attr|merge({'class': (label_attr.class|default('') ~ ' ibexa-label ibexa-field-edit__label')|trim}) %}
     {% set attr = attr|merge({'class': (attr.class|default('') ~ ' ibexa-data-source__input')|trim}) %}
     {% set wrapper_attr = wrapper_attr|default({})|merge({'class': (wrapper_attr.class|default('') ~ ' ' ~ wrapper_class)|trim}) %}
+    {% if fieldtype_is_not_translatable %}
+        {% set wrapper_attr = wrapper_attr|merge({'data-main-language-code': fieldtype.vars.mainLanguageCode}) %}
+    {% endif %}
 
     {% set field_type_descriptions = fieldtype.vars.value.fieldDefinition.descriptions %}
 

@@ -116,6 +116,11 @@
         <target state="new">{fieldName}: Cannot upload. File has wrong type.</target>
         <note>key: js.error.invalid_file_type</note>
       </trans-unit>
+      <trans-unit id="7ae3751326daa05ceefd4b7f7e5ab6e44ed913f8" resname="js.error.invalid_non_translatable_field">
+        <source>{fieldName} Field is not translatable and takes its value from the main language ({mainLanguage}). Fill it in correctly in the main language before editing this translation.</source>
+        <target state="new">{fieldName} Field is not translatable and takes its value from the main language ({mainLanguage}). Fill it in correctly in the main language before editing this translation.</target>
+        <note>key: js.error.invalid_non_translatable_field</note>
+      </trans-unit>
       <trans-unit id="21c38818d1cb73ff54f0dc0b184d6de25058f24d" resname="js.error.invalid_url">
         <source>A valid URL is required</source>
         <target state="new">A valid URL is required</target>

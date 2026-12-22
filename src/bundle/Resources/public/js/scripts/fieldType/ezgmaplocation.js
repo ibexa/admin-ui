@@ -298,6 +298,8 @@
                 return;
             }
 
+            this.explainNonTranslatableFieldError(validationResult, event.target);
+
             this.toggleInvalidState(validationResult.isError, config, event.target);
             this.toggleErrorMessage(validationResult, config, event.target);
 
