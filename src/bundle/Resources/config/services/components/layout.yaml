@@ -17,6 +17,12 @@ services:
         tags:
             - { name: ibexa.twig.component, group: admin-ui-user-menu }
 
+    Ibexa\AdminUi\Component\Layout\MaintenanceModeBannerComponent:
+        arguments:
+            $logger: '@?logger'
+        tags:
+            - { name: ibexa.twig.component, group: admin-ui-layout-content-before }
+
     ibexa.search.autocomplete.content_template:
         parent: Ibexa\AdminUi\Component\TabsComponent
         arguments:

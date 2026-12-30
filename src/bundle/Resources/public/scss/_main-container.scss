@@ -4,7 +4,7 @@
     display: flex;
     flex-wrap: nowrap;
     overflow: hidden;
-    height: calc(100vh - #{calculateRem(72px)});
+    height: calc(100vh - #{calculateRem(72px)} - var(--ibexa-maintenance-banner-height, 0px));
 
     &__content-column {
         display: flex;
@@ -25,7 +25,7 @@
     }
 
     &--edit-container {
-        height: 100vh;
+        height: calc(100vh - var(--ibexa-maintenance-banner-height, 0px));
         padding: $edit-container-padding;
         background-color: $ibexa-color-dark;
 
@@ -40,7 +40,7 @@
         }
 
         &::before {
-            top: 0;
+            top: var(--ibexa-maintenance-banner-height, 0);
         }
 
         &::after {

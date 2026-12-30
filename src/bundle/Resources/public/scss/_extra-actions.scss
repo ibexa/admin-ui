@@ -6,9 +6,9 @@
     background-color: $ibexa-color-white;
     padding: calculateRem(16px) 0;
     width: calculateRem(700px);
-    height: calc(100vh - #{calculateRem(73px)});
+    height: calc(100vh - #{calculateRem(73px)} - var(--ibexa-maintenance-banner-height, 0px));
     position: fixed;
-    top: calculateRem(73px);
+    top: calc(#{calculateRem(73px)} + var(--ibexa-maintenance-banner-height, 0px));
     right: 0;
     z-index: 200;
     transform: translate(0, 0) scaleX(1);
@@ -216,8 +216,8 @@
 .ibexa-main-container {
     &--edit-container {
         .ibexa-extra-actions {
-            top: calculateRem(16px);
-            height: calc(100vh - #{calculateRem(16px)});
+            top: calc(#{calculateRem(16px)} + var(--ibexa-maintenance-banner-height, 0px));
+            height: calc(100vh - #{calculateRem(16px)} - var(--ibexa-maintenance-banner-height, 0px));
         }
     }
 }

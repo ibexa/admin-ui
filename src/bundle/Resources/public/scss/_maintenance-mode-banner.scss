@@ -1,0 +1,20 @@
+.ibexa-theme:has(.ibexa-maintenance-mode-banner) {
+    --ibexa-maintenance-banner-height: #{calculateRem(32px)};
+}
+
+.ibexa-maintenance-mode-banner {
+    height: var(--ibexa-maintenance-banner-height);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+
+    &__message {
+        grid-area: content;
+        min-width: 0;
+        padding: calculateRem(4px);
+        overflow: hidden;
+        font-size: calculateRem(12px);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
