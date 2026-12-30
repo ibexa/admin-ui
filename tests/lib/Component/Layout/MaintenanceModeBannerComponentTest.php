@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\AdminUi\Component\Layout;
 
+use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use DateTimeImmutable;
 use Ibexa\AdminUi\Component\Layout\MaintenanceModeBannerComponent;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeFlag;
@@ -36,7 +37,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
             ->expects(self::once())
             ->method('render')
             ->with(self::TEMPLATE, [
-                'state' => MaintenanceModeFlag::STATE_ACTIVE,
+                'state' => MaintenanceModeState::ACTIVE,
                 'targets' => ['site_en', 'site_de'],
                 'from' => $from,
                 'until' => $until,
@@ -44,7 +45,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
             ->willReturn('<div>banner</div>');
 
         $component = new MaintenanceModeBannerComponent(
-            $this->createServiceStub(new MaintenanceModeStatus($flag, MaintenanceModeFlag::STATE_ACTIVE)),
+            $this->createServiceStub(new MaintenanceModeStatus($flag, MaintenanceModeState::ACTIVE)),
             $twig
         );
 
@@ -61,7 +62,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
             ->expects(self::once())
             ->method('render')
             ->with(self::TEMPLATE, [
-                'state' => MaintenanceModeFlag::STATE_SCHEDULED,
+                'state' => MaintenanceModeState::SCHEDULED,
                 'targets' => null,
                 'from' => $from,
                 'until' => null,
@@ -69,7 +70,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
             ->willReturn('<div>scheduled</div>');
 
         $component = new MaintenanceModeBannerComponent(
-            $this->createServiceStub(new MaintenanceModeStatus($flag, MaintenanceModeFlag::STATE_SCHEDULED)),
+            $this->createServiceStub(new MaintenanceModeStatus($flag, MaintenanceModeState::SCHEDULED)),
             $twig
         );
 
@@ -94,12 +95,12 @@ final class MaintenanceModeBannerComponentTest extends TestCase
      */
     public function provideForInactiveStatuses(): iterable
     {
-        yield 'off' => [new MaintenanceModeStatus(null, MaintenanceModeStatus::STATE_INACTIVE)];
+        yield 'off' => [new MaintenanceModeStatus(null, MaintenanceModeState::INACTIVE)];
 
         yield 'expired' => [
             new MaintenanceModeStatus(
                 new MaintenanceModeFlag(null, null, new DateTimeImmutable('2020-01-01T00:00:00+00:00')),
-                MaintenanceModeFlag::STATE_EXPIRED
+                MaintenanceModeState::EXPIRED
             ),
         ];
     }
@@ -131,7 +132,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
         $logger->expects(self::once())->method('warning');
 
         $component = new MaintenanceModeBannerComponent(
-            $this->createServiceStub(new MaintenanceModeStatus($flag, MaintenanceModeFlag::STATE_ACTIVE)),
+            $this->createServiceStub(new MaintenanceModeStatus($flag, MaintenanceModeState::ACTIVE)),
             $twig,
             $logger
         );

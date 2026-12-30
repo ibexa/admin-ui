@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\AdminUi\Component\Layout;
 
+use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use DateTimeImmutable;
 use Ibexa\AdminUi\Component\Layout\MaintenanceModeBannerComponent;
 use Ibexa\Contracts\Test\Core\IbexaKernelTestCase;
@@ -78,14 +79,14 @@ final class MaintenanceModeBannerComponentTest extends IbexaKernelTestCase
     public function provideForStatuses(): iterable
     {
         yield 'active for all SiteAccesses' => [
-            new MaintenanceModeStatus(new MaintenanceModeFlag(), MaintenanceModeFlag::STATE_ACTIVE),
+            new MaintenanceModeStatus(new MaintenanceModeFlag(), MaintenanceModeState::ACTIVE),
             ['Maintenance mode is active on: all SiteAccesses'],
         ];
 
         yield 'active for named targets with an end date' => [
             new MaintenanceModeStatus(
                 new MaintenanceModeFlag(['site_en', 'site_de'], null, new DateTimeImmutable('2026-12-16T14:00:00+00:00')),
-                MaintenanceModeFlag::STATE_ACTIVE
+                MaintenanceModeState::ACTIVE
             ),
             ['Maintenance mode is active on: site_en, site_de', '(until ', '2026'],
         ];
@@ -93,7 +94,7 @@ final class MaintenanceModeBannerComponentTest extends IbexaKernelTestCase
         yield 'scheduled with a start date' => [
             new MaintenanceModeStatus(
                 new MaintenanceModeFlag(null, new DateTimeImmutable('2026-12-20T10:00:00+00:00'), null),
-                MaintenanceModeFlag::STATE_SCHEDULED
+                MaintenanceModeState::SCHEDULED
             ),
             ['Maintenance mode is scheduled for: all SiteAccesses', '(from ', '2026'],
         ];

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\Component\Layout;
 
+use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use Ibexa\Contracts\TwigComponents\ComponentInterface;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeFlag;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeServiceInterface;
@@ -48,7 +49,7 @@ final class MaintenanceModeBannerComponent implements ComponentInterface
             $state = $status->getState();
             $flag = $status->getFlag();
 
-            if ($flag === null || !in_array($state, [MaintenanceModeFlag::STATE_ACTIVE, MaintenanceModeFlag::STATE_SCHEDULED], true)) {
+            if ($flag === null || !in_array($state, [MaintenanceModeState::ACTIVE, MaintenanceModeState::SCHEDULED], true)) {
                 return '';
             }
 
