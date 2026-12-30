@@ -1,6 +1,6 @@
 {% trans_default_domain 'ibexa_admin_ui_maintenance_mode' %}
 
-{% set targets_label = targets is empty
+{% set targets_label = targets is null
     ? 'maintenance_mode.banner.all_siteaccesses'|trans|desc('all SiteAccesses')
     : targets|join(', ')
 %}

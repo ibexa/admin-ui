@@ -92,7 +92,7 @@ final class MaintenanceModeBannerComponentTest extends IbexaKernelTestCase
 
         yield 'scheduled with a start date' => [
             new MaintenanceModeStatus(
-                new MaintenanceModeFlag([], new DateTimeImmutable('2026-12-20T10:00:00+00:00'), null),
+                new MaintenanceModeFlag(null, new DateTimeImmutable('2026-12-20T10:00:00+00:00'), null),
                 MaintenanceModeFlag::STATE_SCHEDULED
             ),
             ['Maintenance mode is scheduled for: all SiteAccesses', '(from ', '2026'],

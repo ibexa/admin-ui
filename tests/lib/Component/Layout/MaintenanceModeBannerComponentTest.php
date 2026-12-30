@@ -54,7 +54,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
     public function testRenderScheduledStatusForAllSiteAccesses(): void
     {
         $from = new DateTimeImmutable('2026-12-20T10:00:00+00:00');
-        $flag = new MaintenanceModeFlag([], $from, null);
+        $flag = new MaintenanceModeFlag(null, $from, null);
 
         $twig = $this->createMock(Environment::class);
         $twig
@@ -62,7 +62,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
             ->method('render')
             ->with(self::TEMPLATE, [
                 'state' => MaintenanceModeFlag::STATE_SCHEDULED,
-                'targets' => [],
+                'targets' => null,
                 'from' => $from,
                 'until' => null,
             ])
@@ -98,7 +98,7 @@ final class MaintenanceModeBannerComponentTest extends TestCase
 
         yield 'expired' => [
             new MaintenanceModeStatus(
-                new MaintenanceModeFlag([], null, new DateTimeImmutable('2020-01-01T00:00:00+00:00')),
+                new MaintenanceModeFlag(null, null, new DateTimeImmutable('2020-01-01T00:00:00+00:00')),
                 MaintenanceModeFlag::STATE_EXPIRED
             ),
         ];
