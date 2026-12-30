@@ -8,10 +8,9 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\Component\Layout;
 
-use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use Ibexa\Contracts\TwigComponents\ComponentInterface;
-use Ibexa\Core\MaintenanceMode\MaintenanceModeFlag;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeServiceInterface;
+use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Throwable;

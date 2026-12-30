@@ -8,11 +8,11 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\AdminUi\Component\Layout;
 
-use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use DateTimeImmutable;
 use Ibexa\AdminUi\Component\Layout\MaintenanceModeBannerComponent;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeFlag;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeServiceInterface;
+use Ibexa\Core\MaintenanceMode\MaintenanceModeState;
 use Ibexa\Core\MaintenanceMode\MaintenanceModeStatus;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
